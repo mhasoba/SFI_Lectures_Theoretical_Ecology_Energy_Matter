@@ -16,9 +16,9 @@ __pycache__/
 .DS_Store
 
 # Regenerable builds, local data downloads and video rushes
-/build/
-/data/cache/
-/videos/raw/
+/chapter/build/
+/chapter/data/cache/
+/chapter/videos/raw/
 *.aux
 *.bbl
 *.bcf

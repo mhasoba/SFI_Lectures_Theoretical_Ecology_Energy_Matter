@@ -1,60 +1,65 @@
+% This is the template document for an INDIVIDUAL CHAPTER. 
+
 \begin{refsection}
+
 \renewcommand{\thefigure}{\arabic{figure}}
 \renewcommand{\theequation}{\arabic{equation}}
 \renewcommand{\thetable}{\arabic{table}}
+
+\newpage
+
 \pagestyle{myheadings}
 
-\chapter{Matter and Energy in Theoretical Ecology}
-\chaptermark{Matter and Energy in Theoretical Ecology}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% CHAPTER HEADING %%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[Add Your Chapter Title Here]{Add Your Chapter Title Here}
+\chaptermark{Add Your Chapter Title Here}
+
 \begin{chapauthor}
-Samraat Pawar and Jie Deng
+Author Name, Affiliation; \\
+Second Author Name, Affiliation; and \\
+Third Author Name, Affiliation
+
 \end{chapauthor}
 \phantomsection
-\addcontentsline{toc}{section}{Samraat Pawar and Jie Deng}
-\vskip\afterchapskip
+\addcontentsline{toc}{section}{Full Author Names (No Affiliations)}
+\vskip\afterchapskip % Have to manually skip.
 
-\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-\small
-\textbf{Chapter \thechapter\enspace Matter and Energy}\par\smallskip
-\textbf{Central question}\quad How do organisms change the paths of matter and energy through an ecosystem, and how do those changes affect which organisms can grow there?\par\smallskip
-\textbf{What you will learn}
-\renewcommand{\labelitemi}{\ensuremath{\bullet}}
-\begin{itemize}
-\setlength{\itemsep}{0pt}
-\item Trace a carbon atom and account for the energy transfers along its path.
-\item Use cell size and temperature to predict when a consumer can cover its maintenance costs.
-\item Predict how adding a consumer changes the resources available to its neighbours and the fate of carbon in the community.
-\end{itemize}
-\textbf{Why it matters}\quad A lake may receive the same inputs on two successive days, yet retain different amounts of carbon in living biomass. To explain the difference we need to know what its organisms do with those inputs.
-\end{minipage}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% CHAPTER TEXT BEGINS %%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section*{Where does a carbon atom go?}
-Imagine following a carbon atom in a sunlit lake. In the morning an alga takes up dissolved carbon dioxide and incorporates the atom into a sugar. Some of that sugar reaches the water, where a bacterium takes it up. By evening our atom could be back in the water as carbon dioxide, ready for another alga. If the carbon can go round again, why does the lake still need sunlight?
+% Please add the text of your chapter here. SFI Press typically leaves sections unnumbered, using \section*{}, unless numerous cross-references within the chapter are required.
 
-Start with the alga. Experiments with green plants established two pieces of the answer. \textcite{ingenhousz1779} compared the effects of illumination and darkness on the air around plants. A generation later, \textcite{desaussure1804} measured changes in plant material and the gases surrounding it, helping establish how carbon dioxide and water contribute to new plant mass. For our alga, the distinction is simple enough to draw. Carbon enters from the water and light from above. Photosynthesis couples the two, using light energy to build organic matter from inorganic carbon.
+\noindent Your chapter text can be added here. 
+% If your chapter includes visuals, please comment in and use the following formatting for any figures, loading your images in the Graphics folder.
+%\begin{figure}
+%    \centering
+%    \includegraphics[\textwidth]{Graphics/FILENAME}
+%    \caption{Caption}
+%    \label{fig:placeholder}
+%\end{figure}
+ {\glyphabet{E}}
+% The end glyph will appear at the end of the final sentence of your main text, separated from the period by a single space.
 
-Now follow the sugar into the bacterium. Some of its carbon can become bacterial biomass. In the presence of oxygen, oxidation of some of the sugar to carbon dioxide releases free energy that the cell can use, for example to drive nutrient uptake. The carbon atom can return to its starting pool. Fixing it again takes a fresh input of energy. Energy is conserved through these transformations, while some of its capacity to do work is lost as energy disperses as heat. This is the sense in which Boltzmann described life as a struggle for available energy. Lotka took the argument a step further by asking how natural selection might shape the rates at which organisms capture and use that energy \parencite{lotka1922}.
+% If you wish to include acknowledgments, add a final unnumbered section by commenting in the line below this one and adding your acknowledgments.
+% \section*{Acknowledgments}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{lake-budget.pdf}
-\caption{One route through a sunlit lake. Solid arrows follow carbon. Chemical energy travels with organic matter from algae to bacteria. Dashed arrows show light input and heat transfer. Bacterial respiration returns carbon to the inorganic pool. Runoff and outflow cross the lake boundary, so any one carbon atom may leave before completing the circuit. The heat arrow illustrates one of several sites of dissipation in the lake.}
-\label{fig:lake-budget}
-\end{figure}
+% Thank you for being a part of this project! If you have any questions about this template or formatting more generally, please reach out to the SFI Press team at sfipress@santafe.edu
 
-\section*{From a cell to a lake}
-Where should we draw the boundary of our account? In 1926, Vladimir Vernadsky asked how living matter transforms and moves elements at the scale of the biosphere \parencite{vernadsky1926}. \textcite{tansley1935} made the organisms and their physical surroundings part of the same ecological unit. Draw a boundary around the lake water in Figure~\ref{fig:lake-budget} and the distinction becomes practical. Uptake and respiration move carbon between pools inside the boundary. Organic matter washed in from the catchment adds carbon from outside. If uptake doubles while runoff stays constant, the lake can process carbon faster even as its external carbon input stays the same.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% CHAPTER BIBLIOGRAPHY %%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\textcite{lindeman1942} used a lake to ask how much production at one feeding level becomes available to the next. A measurement of standing biomass gives us a stock, say grams of carbon per square metre. To estimate production we also need a timescale, giving grams of carbon per square metre per day. A small population that turns over rapidly can supply a substantial flux. How could we detect such activity without following every organism? In streams, \textcite{odum1956} followed dissolved oxygen through day and night. Photosynthesis adds oxygen, respiration consumes it, and exchange with the atmosphere can move it in either direction. Estimating that exchange makes the oxygen record informative about metabolism across the stream community.
-
-The choice of element matters too. An alga with abundant light and inorganic carbon still needs phosphorus to make nucleic acids and membranes. \textcite{redfield1958} asked how the proportions of elements in marine plankton relate to the supply of nutrients in seawater. As plankton grow they draw down those elements together. When their biomass decomposes they return nutrients to the water. The organisms whose growth depends on nutrient supply thus help determine the supply available to their successors.
-
-\section*{Why work with microbes?}
-Look again at the arrow from dissolved organic matter to bacteria. In aquatic food webs, bacteria use part of the organic matter released into the water. Small grazers can then feed on those bacteria, carrying some of that production back into the food web \parencite{azam1983}. Change the fate of dissolved carbon at this one step and you can change both the amount respired and the amount available to grazers.
-
-Microbes also give us a way to test explanations for those changes. MacArthur's resource-competition theory connected the effect of one species on another to their use of shared resources \parencite{macarthur1969}. \textcite{tilman1977} put this reasoning to an experimental test with two freshwater diatoms. Their growth responses to phosphorus and silica in separate cultures could be used to predict the outcome when the species grew together under different nutrient supplies. A second observation expands the question. \textcite{goldford2018} supplied bacterial communities with a single carbon source and recovered multiple consumers. Their experiments showed that metabolites released during growth could themselves support further growth. Count the resources available to a bacterium late in the experiment and you may get a different answer from the person who prepared the medium.
-
-An ecosystem budget tells us how much carbon passes through the microbial community. What it leaves open is how that flux will change if a small, fast-growing consumer replaces a larger one, or if warming raises respiratory demand faster than uptake. A consumer--resource model lets us work from those physiological differences to a prediction about the lake. We begin with one consumer and ask how much resource it needs to sustain itself. With a second and then a third consumer, we can follow both the depletion of shared resources and the production of new ones. By the time we return to Figure~\ref{fig:lake-budget}, we will be able to unpack that single uptake arrow into processes we can measure separately.
-
+\vspace{1in}
 \printbibliography[heading=bibliographysection,title={References}]
-\end{refsection}
+
+\end{refsection} 
+
+\newpage
+
+
+
+
