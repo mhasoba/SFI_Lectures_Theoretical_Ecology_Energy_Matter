@@ -4,7 +4,7 @@ Samraat Pawar and Jie Deng are developing an SFI Press chapter and companion tut
 
 ## Review the opening
 
-The working manuscript is [Chapter.tex](Chapter.tex). The [lake-budget illustration](Graphics/lake-budget.svg) has editable text and paths. All new chapter materials belong in this directory. The repository root contains the original outlines [main.tex](../main.tex) and [Notes.tex](../Notes.tex). The [SFI contributor template](../SFI_Theoretical_Lectures_in_Ecology_Template_for_Contributors/) supplies the style and fonts.
+The working manuscript is [Chapter.tex](Chapter.tex). The [lake-budget illustration](Graphics/lake-budget.svg) has editable text and paths. All new chapter materials belong in this directory. The archive contains the [short teaching outline](../archive/main.tex) and the [expanded scientific outline](../archive/Notes.tex). The [SFI contributor template](../SFI_Theoretical_Lectures_in_Ecology_Template_for_Contributors/) supplies the style and fonts.
 
 ## Build the PDF
 
