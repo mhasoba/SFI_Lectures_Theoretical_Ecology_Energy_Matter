@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{Energy \& Matter}
+\author{Samraat Pawar, Jie Deng}
+\date{November 2025}
+
+\begin{document}
+
+\maketitle
+
+% Sonia Kéfi and I are hoping to write and edit a textbook under SFI Press titled "SFI Lectures on Complex Systems". This book aims to compile recent advancements on ecological systems from the perspective of complex adaptive systems. This book will introduce material that is not typically covered in classic or traditional textbooks and will be focused on topics such as: models and theory integration, fundamental principles, emergent properties, and primers.  Inside each topic, chapters are expected to be read as a college-level set of lectures providing step-by-step guidelines to concepts, methodologies, and applications. This knowledge has been highly demanded by students in recent summer schools run by SFI. Each chapter will be accompanied by an online tutorial within the Complexity Explorer illustrating knowledge with public data and open-source programming code. Simon Levin has already agreed on writing a prologue.
+
+% \section{Introduction}
+
+%The biosphere is not a passive passenger but an active regulator — a self-organizing layer of matter that channels solar energy into forms of order capable of sensing, responding, and adapting. This continuity between the physics of energy dissipation, the biology of metabolism, and the ecology of complex systems forms one of the most powerful conceptual bridges from mid-20th-century quantum physics to 21st-century Earth system science....
+
+\section{Orientation \& Epigraph}
+We begin with Boltzmann’s 1886 reflection on life as a struggle for free energy. This brief orientation clarifies what readers will gain from the chapter - a conceptual understanding of how matter and energy constrain biological systems - and what they will not (a comprehensive treatment of thermodynamics or ecosystem energetics). It sets expectations and introduces the central theme of life as an open, energy-dissipating system.
+
+\section{Why Matter \& Energy for Ecology?}
+This section motivates why ecology must be grounded in complex systems and physics: organisms and ecosystems are open systems that exchange matter and energy with their surroundings. We introduce the ideas of work, power, and dissipation in intuitive terms, anchoring them with familiar physical units (Watts, Joules). 
+\begin{itemize}
+    \item \textbf{Box 1 (Concept):} Negative entropy vs.\ free energy—explaining, in plain language, how life maintains order by exporting entropy, and why this matters for ecological processes.
+\end{itemize}
+
+\section{A Short Vignette of Ideas}
+We provide a concise historical thread linking key thinkers and turning points: Schrödinger’s notion of ``negative entropy'', Lotka’s insight on energy efficiency and selection, Kleiber’s metabolic scaling law, and the Metabolic Theory of Ecology (MTE). Each has a short paragraph showing how it builds toward a unified thermodynamic perspective on life.
+\begin{itemize}
+    \item \textbf{Figure 1:} A minimalist timeline showing milestones from physics to ecology, with one-line takeaways for each contributor.
+\end{itemize}
+
+\section{Metabolism as Energy Conversion}
+Here we introduce metabolism as the fundamental process that converts external energy into biological work. We explain how organisms allocate energy among maintenance, growth, and reproduction.
+\begin{itemize}
+    \item \textbf{Cell size:} Examine how surface-to-volume constraints influence the efficiency of nutrient uptake and maintenance metabolism, highlighting how cell geometry affects overall energetic balance.
+    \item \textbf{Temperature:} Explore how biochemical reaction rates follow Arrhenius and Eyring relationships, producing thermal performance curves that govern how metabolic efficiency changes across temperature gradients.
+\end{itemize}
+
+\section{From Cells to Populations}
+This section links single-cell processes to population-level growth by examining how individual metabolic constraints scale to collective dynamics. We begin with intracellular reaction kinetics and show how they determine the rate of cell division. We then explain how rate-limiting steps shape average doubling times and how stochastic variation among cells aggregates at the population level. Finally, simple sensitivity analyses demonstrate how changes in temperature or cell size influence overall growth trajectories.
+\begin{itemize}
+    \item \textbf{Figure 2:} Schematic showing the pathway from enzyme rate to doubling time.
+\end{itemize}
+
+\section{Case Study: A Minimal Microbial Dataset}
+A concise applied example in which readers reproduce core ideas using the accompanying code notebook. The dataset demonstrates how to fit an Arrhenius slope to growth-rate data and how to simulate exponential and logistic dynamics under different temperatures.
+\begin{itemize}
+    \item \textbf{Figure 3:} Overlay of model predictions with empirical growth data for a single microbial strain.
+\end{itemize}
+
+\section{Outlook}
+We close by placing the chapter within broader questions in theoretical ecology, such as energy flow in ecosystems, metabolic scaling, and the thermodynamic limits to complexity. The goal is to leave readers with a clear conceptual map and pointers for further reading.
+\end{document}

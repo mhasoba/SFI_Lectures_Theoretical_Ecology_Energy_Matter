@@ -1,0 +1,433 @@
+%% Please do not alter anything in this file.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sfimemoir}[2025/11/17 Dynamic SFI Press Memoir Package] % Requires XeLaTeX or LuaTeX. To ensure you have the right typesetting engine, click "Menu" in the top left corner, and go down to "Compiler." It should be set to XeLaTeX or LuaTeX. This is the same menu where you'd define the "main" file (what is getting compiled).
+
+%vvvvvvvvvvvvvvvvvv
+% Packages
+%^^^^^^^^^^^^^^^^^^
+
+\RequirePackage{lipsum}	%lorem ipsum
+
+\RequirePackage{pdfpages} % This allows us to add full-page PDFs. We can use this at will, but it will come in handy most for frontispiece images (full page), back matter, and front matter. 
+
+% Use fontspec macros to use OpenType fonts Cochin LT Pro and Glyphabet Plus as well as modify existing settings. 
+\RequirePackage{fontspec} % Requires XeLaTeX or LuaTex. 
+
+\RequirePackage{tikz} 
+\RequirePackage{tikzpagenodes} % Sets page number location.
+
+% For formatting tables and multi-page tables. 
+\RequirePackage{booktabs}
+\RequirePackage{longtable}
+%\renewcommand{\arraystretch}{1.25} - typically do this manually in chapter files.
+
+
+\setmainfont[Numbers={OldStyle},LetterSpace=5]{EB Garamond} % Sets body font. EB Garamond is included in Overleaf so doesn't need to be loaded into this directory. 
+\newfontfamily\cmbright{CMU Bright}
+\newfontfamily\footnotetracking{CMU Bright}[LetterSpace = 3] % Basically created just to be able to avoid orphans! SL 11/17/22
+\newfontfamily\kurier{Kurier}[Extension = .otf, UprightFont = *-Regular] % Whenever you call the command \kurier, it will make the thing Kurier. 
+
+
+%\newfontfamily\cochin{CochinLTPro-Italic}[Extension = .otf] --- commented this 3-17
+\newfontfamily\cochin[
+  Extension = .otf,
+  UprightFont = *-Italic,
+  ItalicFont = *-Italic,
+  BoldFont = *-BoldItalic,
+  BoldItalicFont = *-BoldItalic
+]{CochinLTPro}
+
+
+\newfontfamily\glyphabet{GlyphabetPlus}[
+    Extension=.otf, 
+    UprightFont= *-Regular
+] % Same as Kurier, whenever you call \glyphabet, it will make the thing Glyphabet. 
+
+\newfontfamily\kurierchap{Kurier-Bold}[Extension = .otf,LetterSpace=30] % For chapters and headings. Has extended tracking. 
+\newfontfamily\kurierbold{Kurier-Bold}
+\newfontfamily\kurierext{Kurier}[LetterSpace=20] % For lead-ins to quotations, other headings sprinkled throughout. 
+\DeclareTextFontCommand{\kurierextcaps}{\kurierext\uppercase\small} % New command to make \kurierext all-caps. 
+\newfontfamily\editornames{EB Garamond}[LetterSpace=30] % This formats the editor names on the title page.
+\newfontfamily\bibliofont{EB Garamond}[LetterSpace=0] % This formats the font of the bibliographies. 
+\newfontfamily\pullquotewords{Kurier-Bold}[] % This formats pull quote text. 
+
+% Dealing with overfull lines.
+\newfontfamily\decreasedtracking[Numbers={OldStyle},LetterSpace=3]{EB Garamond} % EB Garamond with slightly condensed tracking.
+\newfontfamily\increasedtracking[Numbers={OldStyle},LetterSpace=5]{EB Garamond} % EB Garamond with slightly expanded tracking.
+\newfontfamily\widesttracking[Numbers={OldStyle},LetterSpace=5.5]{EB Garamond} % EB Garamond with even more expanded tracking.
+
+
+\newfontfamily\subsubfont[
+  Extension = .otf,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-Italic,
+  BoldFont       = *-Bold,
+  BoldItalicFont = *-BoldItalic
+]{Kurier}
+
+
+
+
+% Redefine some sizes. 
+%( \Huge{ actualFontSize } { baseLineSkip }
+\renewcommand\HUGE{\@setfontsize\Huge{45}{47}} % Set "Huge" to 45 pt. (For title glyphs)
+
+% Be careful of unintended consequences. 
+\renewcommand\small{\@setfontsize\small{9}{11}} % Set "small" to 9 pt.
+
+
+
+% Create a new environment to host the chapter author and affiliation. 
+\newenvironment{chapauthor}[0]{\centering\cochin}{}% Makes it italic and Cochin. Need a new environment to accommodate different authors for each chapter. 
+
+
+
+% Format the section headings. 
+\setsecheadstyle{\kurierbold\raggedright}
+\setaftersecskip{0.1em}
+
+
+% Play with fonts here -- 
+\setsubsecheadstyle{\small\kurierext\MakeUppercase} % Remember, this is the style of the "References" headings we've defined. 
+\setsubsubsecheadstyle{\small\subsubfont\bfseries\raggedright}
+
+
+%%%% Now we define our default chapter style. Memoir class supports chapter styles, which control the way that the title, author, number, etc. appear for a given \chapter heading.
+\makechapterstyle{sfipress}{ % 
+	\chapterstyle{default} % We're using the default chapter style to build off of. 
+ 	% Now let's tell TeX what font to make things. 
+ 	\renewcommand*{\chapnamefont}{}
+ 	\renewcommand*{\chapnumfont}{\glyphabet\huge\bfseries} % Define chapter number font. 
+	\renewcommand*{\chaptitlefont}{} % Define chapter title font. 
+ 	% \renewcommand means that the class already defines this command, but we are going to customize it.
+ 	\setlength{\beforechapskip}{0pt} % Space before the chapter head on the page.
+	\renewcommand*{\chapterheadstart}{\vspace*{\beforechapskip}} % Because our \beforechapskip is currently 0pt, this doesn't do anything, but we include it in case we need to change it. 
+ 	\renewcommand*{\printchaptername}{} % This would normally default to "Chapter," but we have removed it to just have the number at the top. 
+ 	\renewcommand*{\chapternamenum}{}
+ 	\renewcommand*{\printchapternum}{\centering \chapnumfont \thechapter} % The command \thechapter = the chapter NUMBER, not the chapter name. We want to make the chapter number centered and in the Glyphabet. 
+ 	\setlength{\midchapskip}{10pt} % Space between chapter number and chapter name. 
+ 	\renewcommand*{\afterchapternum}{\par\vskip \midchapskip}
+ 	\renewcommand*{\printchapternonum}{}
+ 	\renewcommand*{\printchaptertitle}{\centering\normalsize\kurierchap\MakeUppercase} % This is how we want the chapter title to be printed: centered, normal size, upper case, and Kurier-Bold (aka kurierchap). Remember, if you want to change the letter spacing, go up and edit the \kurierchap font family. 
+ 	\setlength{\afterchapskip}{20pt} % Space inserted after author name.
+ 	\renewcommand*{\afterchaptertitle}{\par\nobreak\vskip \midchapskip}
+	}
+\chapterstyle{sfipress} % Sets the default chapter style for the entire book to the new chapter style we just made, sfipress.
+
+%Page size and margins.
+
+\setstocksize{9in}{6in}
+\settrims{0pt}{0pt}
+\setlrmarginsandblock{1.12in}{0.90in}{*}
+\setulmarginsandblock{1in}{0.75in}{*}
+%\RequirePackage{geometry} % To enable the Commands document. 
+%\RequirePackage{marginnote} % To enable margin notes in the Commands document. 
+%\setmarginnotes{1cm}{1cm}{5cm}
+
+%Header spacing.
+\setheaderspaces{0.58in}{*}{9.35}
+\linespread{1.2} % Spacing. 
+
+%Footnotes
+% {separation in normal text}{separation in minipage}
+\setfootins{0.167in}{0.167in}
+\RequirePackage[bottom,flushmargin]{footmisc} % Places all footnotes at the bottom of the page, rather than "glued" beneath the text. Also makes the footnote marker flush with the left margin rather than indented.  
+\renewcommand*{\footnotelayout}{\cmbright} % Sets the footnote font to CM Bright. It is automatically at 9 pt to match the appropriate \footnotesize for a document that's set at 11 pt (as ours is). 
+
+
+\pretolerance=8000 % Deals with line brakes. (overful-underful)
+%Paragraphs
+\setlength{\parindent}{18pt}
+\clubpenalty=10000 % Avoid orphans.
+\widowpenalty=10000 % Avoid widows. 
+\raggedbottom % don't insist one same line count for every page.
+\brokenpenalty=4991
+\predisplaypenalty=10000
+\postdisplaypenalty=1549
+\displaywidowpenalty=1602
+\raggedbottom % don't insist one same line count for every page.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\checkandfixthelayout % Reminds TeX to do everything we just said. 
+
+
+% Title page  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv We don't use but causes bugs when commented. Leave for now. 3-18-26.
+
+
+% Ordering: droptitle - maketitlehooka (GLYPHS) - pretitle - TITLE - posttitle - maketitlehookb (SUBTITLE) - preauthor - AUTHOR - postauthor - maketitlehookc (EDITORS LABEL)
+\setlength{\droptitle}{0.5 in} % Lower title on page
+\newcommand{\titleglyphs}[1]{\gdef\tglyph{#1}} % Define command for title glyphs as part of \maketitle.
+
+\renewcommand{\maketitlehooka}{% Format title glyphs. 
+	\par\centering\HUGE%
+	\begin{glyphabet} \tglyph \end{glyphabet}
+} 
+
+
+\pretitle{% Formatting before title
+	\vskip 0.25 in \centering\kurierchap\large\MakeUppercase}
+    
+% Title printed here. 
+
+\posttitle{\par\vskip 0.5 em} % Formatting after title
+\newcommand{\subtitle}[1]{\textit{\gdef}\suB{#1}} % Define command for subtitle as part of \maketitle.
+
+\renewcommand{\maketitlehookb}{%
+	\par\noindent \cochin \normalsize \suB} % Format subtitle
+
+%was:
+\preauthor{\small \vskip 3 in \centering \editornames \MakeUppercase} % Formatting the names of the editors.
+% Editor names printed here. 
+
+\postauthor{\vskip 1em} % Formatting after author
+\newcommand{\editorslabel}[1]{\gdef\puB{#1}} % Define command for editor/editors label as part of \maketitle.
+\renewcommand{\maketitlehookc}{\par\noindent \puB}
+
+% Title page  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+    
+% These packages will help us with headings and getting the page numbers to that weird spot on the side. 
+
+%\RequirePackage{fancyhdr} %gives more control over page headers and footers.
+
+
+% Now we define some page styles, which contain headers, footers, page numbers, etc. 
+% First, redefine \leftmark to contain Chapter #: Chapter Title. 
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername~\thechapter: #1}{}}
+% Make a new pagestyle, myheadings, which will be used for almost all body pages. 
+\makepagestyle{myheadings}
+	\makeevenhead{myheadings}{\kurierchap \tiny \MakeUppercase \thetitle}{}{} % Puts the book title in Kurier all-caps on the verso headings.
+	\makeoddhead{myheadings}{}{}{\itshape \cochin \leftmark} % Puts the chapter number and chapter name in Cochin Italic on the recto spreads. Usually, \leftmark goes on the left side, because the TeX default is to put the chapter name on the left, but here it is called on the right so that the chapter name will go where we want. Basically, \leftmark holds the chapter name and number as we defined it above. 
+	\makeevenfoot{myheadings}{}{}{% Complicated, but repositions the page number. 
+		\begin{tikzpicture}[remember picture,overlay]
+         		\node[xshift=-1cm, yshift=.25\textheight] (number) at (current page text area.west) {\fontsize{8pt}{14pt}\selectfont{\textasciitilde\,\thepage\,\textasciitilde}};
+      		\end{tikzpicture}%
+		}
+	\makeoddfoot{myheadings}{}{}{%
+		\begin{tikzpicture}[remember picture,overlay]
+         		\node[xshift=1cm, yshift=.25\textheight] (number) at (current page text area.east) {\fontsize{8pt}{14pt}\selectfont{\textasciitilde\,\thepage\,\textasciitilde}};
+      		\end{tikzpicture}%
+		}
+
+% Makes plain style a copy of myheadings style, but without the headers (just page numbers). In all LaTeX documents, "plain" is automatically applied to all chapter header pages. 		
+\copypagestyle{plain}{myheadings} 
+	\makeevenhead{plain}{}{}{}
+	\makeoddhead{plain}{}{}{}
+
+
+% Makes a new pagestyle called introheadings, which will be used for the introduction and omits the "Chapter #: " in the heading. 
+\makepagestyle{introheadings}
+	\makeevenhead{introheadings}{\kurierchap \small \MakeUppercase \thetitle}{}{} % Puts the book title in Kurier all-caps on the verso headings.
+	\makeoddhead{introheadings}{}{}{\itshape \bfseries \cochin {Introduction}} % Puts the word "Introduction" on the recto headings.
+	\makeevenfoot{introheadings}{}{}{% Repositions the page number again. 
+		\begin{tikzpicture}[remember picture,overlay]
+         		\node[xshift=-1cm, yshift=.25\textheight] (number) at (current page text area.west) {\fontsize{8pt}{14pt}\selectfont{\textasciitilde\,\thepage\,\textasciitilde}};
+      		\end{tikzpicture}%
+		}
+	\makeoddfoot{introheadings}{}{}{%
+		\begin{tikzpicture}[remember picture,overlay]
+         		\node[xshift=1cm, yshift=.25\textheight] (number) at (current page text area.east) {\fontsize{8pt}{14pt}\selectfont{\textasciitilde\,\thepage\,\textasciitilde}};
+      		\end{tikzpicture}%
+		}
+		
+% Makes a new pagestyle called bibheadings, which will be used for the bibliography and omits the "Chapter #: " in the heading. 
+\makepagestyle{bibheadings}
+	\makeevenhead{bibheadings}{\kurierchap \small \MakeUppercase \thetitle}{}{} % Puts the book title in Kurier all-caps on the verso headings.
+	\makeoddhead{bibheadings}{}{}{\itshape \bfseries \cochin {Bibliography}} % Puts the word "Introduction" on the recto headings.
+	\makeevenfoot{bibheadings}{}{}{% Repositions the page number again. 
+		\begin{tikzpicture}[remember picture,overlay]
+         		\node[xshift=-1cm, yshift=.25\textheight] (number) at (current page text area.west) {\fontsize{8pt}{14pt}\selectfont{\textasciitilde\,\thepage\,\textasciitilde}};
+      		\end{tikzpicture}%
+		}
+	\makeoddfoot{bibheadings}{}{}{%
+		\begin{tikzpicture}[remember picture,overlay]
+         		\node[xshift=1cm, yshift=.25\textheight] (number) at (current page text area.east) {\fontsize{8pt}{14pt}\selectfont{\textasciitilde\,\thepage\,\textasciitilde}};
+      		\end{tikzpicture}%
+		}
+
+% Make a new pagestyle called indexheadings, which will be used for the index. 
+\makepagestyle{indexheadings}
+	\makeevenhead{indexheadings}{\kurierchap \small \MakeUppercase \thetitle}{}{} % Puts the book title in Kurier all-caps on the verso headings.
+	\makeoddhead{indexheadings}{}{}{\itshape \bfseries \cochin{Index}} % Puts the chapter number and chapter name in Cochin Italic on the recto spreads. Usually, \leftmark goes on the left side, because the TeX default is to put the chapter name on the left, but here it is called on the right so that the chapter name will go where we want. Basically, \leftmark holds the chapter name and number as we defined it above. 
+	\makeevenfoot{indexheadings}{}{}{% Complicated, but repositions the page number. 
+		\begin{tikzpicture}[remember picture,overlay]
+         		\node[xshift=-1cm, yshift=.25\textheight] (number) at (current page text area.west) {\fontsize{8pt}{14pt}\selectfont{\textasciitilde\,\thepage\,\textasciitilde}};
+      		\end{tikzpicture}%
+		}
+	\makeoddfoot{indexheadings}{}{}{%
+		\begin{tikzpicture}[remember picture,overlay]
+         		\node[xshift=1cm, yshift=.25\textheight] (number) at (current page text area.east) {\fontsize{8pt}{14pt}\selectfont{\textasciitilde\,\thepage\,\textasciitilde}};
+      		\end{tikzpicture}%
+		}
+
+	
+\pagestyle{myheadings} % Set default page style. 
+% So to review: 
+% \pagestyle{plain} = no headings, applied automatically to all chapter openings. 
+% \pagestyle{myheadings} = title of book and chapter title in headings, applied automatically to basic pages
+% \pagestyle{introheadings} = title of book and "Introduction" in headings, must be applied manually to Introduction pages
+% \pagestyle{empty} = nothing, needs to be applied manually to all pages where you don't want anything. Command \thispagestyle{empty} should FOLLOW the page you want to be empty. 
+
+% Part Heading Pages
+\renewcommand*{\beforepartskip}{\null\vskip 0pt plus 0.3fil} % Moves the Part I: Part Title down on the page. 
+\renewcommand*{\afterpartskip}{\vfil} % We do not call \newpage here because we want the verso graphic for the following chapter to begin right away. 
+\renewcommand{\parttitlefont}{\kurierchap\Large\centering\MakeUppercase} % Make the part title in extended Kurier Bold, in 17 pt which we have redefined as Large. 
+\renewcommand{\partnamefont}{\kurierext\normalsize\uppercase} % Makes the word "Part" into Kurier Extended, uppercase.
+\renewcommand{\partnumfont}{\kurierext\normalsize} % Makes the Part Number (I, II, III etc) into Kurier Extended.
+% *** To DISABLE the word "Part #" from a part page, uncomment the following. *** 
+\renewcommand{\printpartname}{} % will get rid of the word "part"
+\renewcommand{\printpartnum}{} % will get rid of the part number 
+
+
+
+% Table of Contents - Legacy Code. We make TOC in inDesign.
+%\setcounter{tocdepth}{5} % We want only chapter names in the TOC, not sections or any of that. SL 6/28/22 Actually, we do want sections and subsections, so I've updated.
+%\renewcommand\cftdotsep{1} % Sets dot separation in leader.
+%\renewcommand{\numberline}[1]{} % No numbers before section entries. 
+%\cftpagenumbersoff{chapter} % Turn off page numbers for chapters, so that the page number will follow the author name(s).
+%\renewcommand\cftchapterfont{\normalfont\bfseries} % Format chapter entries.
+%\renewcommand\cftsectionfont{\itshape\cochin} % Format author entries. We have manually added author entries to the TOC using \addcontentsline{section}{"author name"} in each chapter. 
+
+
+
+% Avoid page breaks before quotes and lists. 
+\makeatletter
+\@beginparpenalty=10000
+\makeatother
+
+
+
+% Now for captions.
+% First we define the default caption style, which is called by \caption{...}. 
+\captionnamefont{\small\kurierbold} % Sets the font of the label, e.g., "Figure 1"
+\captiondelim{. } % Separates the label from the caption with a period and space.
+\captiontitlefont{\small\cmbright} % Sets the font of the caption. 
+\captionstyle[\raggedright]{} % Captions are justified by default, unless they're really short, in which case they're centered. However, here we say: If the caption is super short (1 line or less) it should still be left aligned. Structure: \captionstyle[formatting of the caption if it's really short]{formatting if the caption is normal length}
+
+% [b] = bottom of page, [h] = "here" (exactly where I put this command), [t] = top of page. Add ! if you want to be really emphatic about this. e.g., \begin{figure}[h!] means "Put this figure exactly here, OR ELSE!"
+
+% To handle captions that require a rule. These will be called by \captionrule{...}
+\newcommand{\captionrule}[2][\@empty]{
+                \captionnamefont{\small\kurierbold}
+                \captiondelim{. }
+                \captionstyle{}
+                \captiontitlefont{\small\cmbright}
+                \setlength{\belowcaptionskip}{10pt}
+                \postcaption{\rule{\linewidth}{0.5pt}} % Adds a rule after the caption.
+                \ifx #1\@empty \caption{#2}\else \caption[#1]{#2}}
+
+% Format citations. 
+\RequirePackage[american]{babel}
+\RequirePackage[babel]{csquotes}
+% \RequirePackage[noibid,notes, natbib, isbn=false,backend=bibtex]{biblatex-chicago} % For inclusion in the notes-bibliography version of this style sheet. 
+\RequirePackage[
+    noibid,authordate,
+    natbib,
+    isbn=false,
+    uniquelist=false,
+    backend=biber
+]{biblatex-chicago} % For inclusion in the author-date version of this style sheet. 
+
+\renewcommand*{\bibfont}{\small\bibliofont} % Sets the bibliography font slightly smaller. 
+\defbibheading{bibliographysection}{% Tell TeX to format the bibliography heading as if it's a subsection heading, not a chapter.
+  \subsection*{#1}%
+  %\addcontentsline{toc}{section}{#1}%
+  %\markboth{#1}{#1}%
+}
+\DefineBibliographyStrings{english}{ % to italicize 'et al.'
+  andothers = {\textit{et al}\adddot}
+}
+
+
+% For math.
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{array}
+
+% Import and center figures. 
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\makeatletter
+\g@addto@macro\@floatboxreset{\centering} % Centers all images. They should be exactly page width anyway, so it shouldn't really matter. 
+\makeatother
+
+
+% Pull quotes. These are quite ugly. We need to declare a new float so that these don't mess up the numbering of our figures and tables. 11/1/22 SL is commenting this section out as we are not using PQs in this volume.
+%\RequirePackage[none]{newfloat}
+%\DeclareFloatingEnvironment[tbh]{pullquote} % These will "try" to put themselves first at the top [t], then at the bottom [b], and then wherever you say [h], unless you manually specify. 
+%\newcommand{\pullquotetext}[2][\@empty]{
+%                \precaption{\rule{\linewidth}{0.5pt}\vspace{6pt}} % Adding a slight amount of space after the rule ensures that the lines on top and bottom of the pull quote will be evenly spaced. 
+%                \captionnamefont{\textcolor{white}} % Because we are commandeering the "caption" for our pull quotes, we don't want every pull quote to be labeled "Pull Quote 1," etc. So...the lazy workaround is to simply make the float label WHITE! 
+ %               \captiondelim{}
+ %               \captionstyle{\\} % Pull quotes are justified. 
+  %              \captiontitlefont{\kurierbold} % Pull quotes are Kurier Bold. 
+   %             \postcaption{\rule{\linewidth}{0.5pt}} % Adds a rule after the caption.
+    %            \ifx #1\@empty \caption{#2}\else \caption[#1]{#2}
+%}
+
+
+
+
+
+
+%Acronyms 
+\RequirePackage{relsize}
+\newcommand{\ac}{\textsmaller}
+
+
+
+% For block quotes. 
+\renewcommand{\quote}{\list{}{\rightmargin=\leftmargin\topsep=0pt}\item\relax}
+
+
+% To enable footnotes in figure captions.
+\RequirePackage{afterpage}
+
+% For the index!
+\RequirePackage{imakeidx}
+\makeindex[
+    program=makeindex,
+    options=-s pyro,
+    columns=2]
+    
+
+% SL added on 4/13/26: Ritchie includes a dotted box in an equation that requires this. BUT it's causing errors so commenting out for now.
+%\RequirePackage{stix}
+
+
+% SL added on 5/29/19: This changes the URL display from monospace to the same font as the rest of the bibliography entries.
+\RequirePackage{hyperref}
+\urlstyle{same}
+
+% SL added on 3/23/26: This is the code Jagoda recommended to ensure that \citeyear produces hyperlinks. I think this should be standard in our template now so that any free or by-donation PDF versions are fully functional.
+\DeclareCiteCommand{\citeyear}
+    {}
+    {\bibhyperref{\printdate}}
+    {\multicitedelim}
+    {}
+
+\DeclareCiteCommand{\citeyearpar}
+    {}
+    {\mkbibparens{\bibhyperref{\printdate}}}
+    {\multicitedelim}
+    {}
+
+% Small caps Kurier headings for tables. Protect the command.
+\newcommand{\tablehead}[0]{\kurierbold\small \MakeUppercase}
+
+\frenchspacing

@@ -1,0 +1,34 @@
+# Editorial correspondence, reference copies and publisher fonts
+/other_info/
+/refs/
+*.otf
+
+# Local accounts, tools and environments
+/.aws/
+/.agents/
+/.codex/
+.env
+.env.*
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+
+# Regenerable builds, local data downloads and video rushes
+/build/
+/data/cache/
+/videos/raw/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.toc
+*.xdv
+*.synctex.gz
+**/MemoirTemplate.pdf

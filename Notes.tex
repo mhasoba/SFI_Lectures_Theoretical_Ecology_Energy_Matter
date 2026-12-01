@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\geometry{margin=1in}
+\usepackage[utf8]{inputenc}
+
+\title{SFI Lectures on Complex Systems: \\ \vspace{0.25em} \Large Matter \& Energy in Theoretical Ecology}
+\author{Samraat Pawar \and Jie Deng}
+\date{Outline — 30 November 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Chapter Aim}
+To introduce how flows of matter and energy constrain, organise, and predict ecological dynamics across levels of organisation—from cells to ecosystems. The chapter builds a conceptual bridge between basic thermodynamics, metabolism, and ecological interactions, emphasising open systems, dissipation, efficiency, and feasibility. Each major concept connects to a \emph{Complexity Explorer} tutorial with open data and code.
+
+% -------------------------------------------------------
+
+\section{Orientation \& Epigraph}
+We open with a short reflection inspired by Boltzmann’s view of life as a struggle for free energy. This sets expectations: readers gain a conceptual and mathematical understanding of how ecological systems function as energy-processing structures, but the chapter is not a full thermodynamics course. The orientation clarifies the central theme—life as an open system that organises matter by dissipating energy.
+
+% -------------------------------------------------------
+
+\section{Why Matter \& Energy for Ecology?}
+A motivation for grounding ecology in physics and complex-systems thinking. Organisms and ecosystems exchange both matter and energy with their surroundings; these fluxes structure dynamics across scales.
+
+\begin{itemize}
+    \item Physical notions of work, power, and dissipation, presented intuitively and with ecological interpretation.
+    \item \textbf{Box 1 (Concept):} ‘‘Negative entropy’’ and free-energy extraction—how life maintains order while increasing entropy in the environment.
+\end{itemize}
+
+% -------------------------------------------------------
+
+\section{A Short Vignette of Ideas}
+A concise historical thread showing how ideas from physics seeded ecological thinking:
+\begin{itemize}
+    \item Schrödinger’s framing of life in terms of free-energy flows.
+    \item Lotka’s argument that natural selection favours efficient energy transformers.
+    \item Empirical discovery of metabolic scaling relations (e.g., size–metabolism patterns).
+    \item Emergence of modern metabolic and thermodynamic approaches to ecology.
+    \item \textbf{Figure 1:} Minimalist timeline linking physics → metabolism → ecology.
+\end{itemize}
+
+% -------------------------------------------------------
+
+\section{Metabolism as Energy Conversion}
+Metabolism is introduced as the core process enabling organisms to capture, transform, and allocate energy.
+
+\begin{itemize}
+    \item \textbf{Cell geometry and uptake:} How surface-to-volume constraints affect energetic costs and rates of resource acquisition.
+    \item \textbf{Temperature effects:} How biochemical reaction rates depend on temperature (Arrhenius/Eyring forms) and how this shapes metabolic performance curves.
+    \item Allocation of energy among maintenance, growth, and reproduction, and consequences for biological rates.
+\end{itemize}
+
+% -------------------------------------------------------
+
+\section{From Cells to Populations}
+A bridge from intracellular processes to population-level growth.
+
+\begin{itemize}
+    \item How reaction kinetics and resource uptake determine division rates.
+    \item How these individual constraints aggregate to population-level exponential and logistic growth.
+    \item Sensitivity to temperature, cell size, and maintenance costs.
+    \item \textbf{Figure 2:} Schematic pathway from enzymatic rate to doubling time.
+\end{itemize}
+
+% -------------------------------------------------------
+
+\section{Foundations: Open Systems, Dissipation \& Self-Organisation}
+We zoom out to the system level, examining how ecological organisation emerges from flows of matter and energy.
+
+\begin{itemize}
+  \item Open systems: inputs, transformations, outputs, and far-from-equilibrium behaviour.
+  \item Dissipative structures (after Prigogine): qualitative intuition and minimal mathematical exposition.
+  \item Ecosystems as energy-processing networks (in the spirit of Odum/Margalef): energy input, trophic flow, storage, turnover, and feedbacks.
+  \item \textbf{Worked mini-example:} A two-compartment energy-flow model with steady-state fluxes and conversion efficiencies.
+\end{itemize}
+
+% -------------------------------------------------------
+
+\section{From Individuals to Ecosystems: Scaling \& Flux Constraints}
+Here we extend from organism-level metabolism to ecosystem-scale fluxes.
+
+\begin{itemize}
+  \item How temperature and body size jointly shape biological rates.
+  \item How these constraints propagate upward to shape productivity, trophic transfer, and matter–energy budgets.
+  \item Why scaling relationships alone cannot explain community organisation: role of interactions, recycling, and feedbacks.
+\end{itemize}
+
+% -------------------------------------------------------
+
+\section{Matter, Energy Efficiency \& Ecological Feasibility}
+A central conceptual and quantitative section linking energy use to community persistence.
+
+\begin{itemize}
+  \item Definitions of feasibility (all species maintain positive densities) and stability (response to perturbations).
+  \item Efficiency as conversion of inputs into biomass or work (e.g., carbon-use efficiency).
+  \item When efficient energy processing promotes feasibility or stability—and when it does not.
+  \item \textbf{Worked tutorial example:} Consumer–resource model computing feasibility regions, energy-use efficiency, and how temperature or flux constraints reshape community dynamics.
+\end{itemize}
+
+% -------------------------------------------------------
+
+\section{Matter, Energy \& Information: The Triad}
+A short conceptual section tying energy and matter flows to information.
+
+\begin{itemize}
+  \item Why do information (population) dynamics in ecology require energetic grounding.
+  \item Optional advanced box: information thermodynamics and the energetic cost of computation/decision-making in organisms and ecosystems.
+  \item Coordination with the separate chapter on information to avoid duplication.
+\end{itemize}
+
+% -------------------------------------------------------
+
+\section{Microbial Ecosystems as Pedagogical Models}
+Microbes are used as the primary worked examples because they make thermodynamic and metabolic constraints explicit.
+
+\begin{itemize}
+  \item Why microbial systems are ideal: transparent metabolic pathways, fast dynamics, and measurable fluxes.
+  \item Three case studies:
+        \begin{enumerate}
+            \item Constraints on competition vs facilitation under stoichiometric and thermodynamic limits.
+            \item Temperature-driven changes in flux partitioning and energetic efficiency.
+            \item Emergent stability and efficiency in cross-feeding networks.
+        \end{enumerate}
+  \item Code and data structure for tutorials (Python/R), with reproducible workflows and figure-generation scripts.
+\end{itemize}
+
+% -------------------------------------------------------
+
+\section{Summary \& Outlook}
+We conclude by synthesizing core ideas and pointing toward frontier questions:
+
+\begin{itemize}
+  \item The matter–energy perspective from molecules → cells → populations → ecosystems.
+  \item Open questions: efficiency–stability trade-offs, thermodynamic limits to biodiversity, and shifts in matter/energy flows under climate change.
+  \item Suggested readings and optional advanced exercises.
+  \item How this chapter prepares readers for subsequent chapters on networks, information, and dynamics.
+\end{itemize}
+
+% -------------------------------------------------------
+
+\section*{Planned Online Tutorials (Complexity Explorer)}
+\begin{enumerate}
+  \item \textbf{Flux-balance warm-up:} two-compartment model, steady-state fluxes, sensitivities, efficiencies.
+  \item \textbf{Community model:} feasibility regions, energy-use efficiency, responses to perturbations, and environmental gradients.
+  \item \textbf{Cross-feeding networks:} emergent facilitation/competition, energy-flow visualisation, and stability metrics.
+\end{enumerate}
+
+\section*{Dependencies \& Assets}
+\begin{itemize}
+  \item Git repository with notebooks (Python/R), datasets, and figure scripts.
+  \item Vector figures for the book and simplified PNG/SVG figures for tutorials.
+  \item Public microbial datasets for growth, temperature response, and carbon-use efficiency.
+\end{itemize}
+
+\end{document}

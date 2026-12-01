@@ -1,0 +1,65 @@
+% This is the template document for an INDIVIDUAL CHAPTER. 
+
+\begin{refsection}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\theequation}{\arabic{equation}}
+\renewcommand{\thetable}{\arabic{table}}
+
+\newpage
+
+\pagestyle{myheadings}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% CHAPTER HEADING %%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter[Add Your Chapter Title Here]{Add Your Chapter Title Here}
+\chaptermark{Add Your Chapter Title Here}
+
+\begin{chapauthor}
+Author Name, Affiliation; \\
+Second Author Name, Affiliation; and \\
+Third Author Name, Affiliation
+
+\end{chapauthor}
+\phantomsection
+\addcontentsline{toc}{section}{Full Author Names (No Affiliations)}
+\vskip\afterchapskip % Have to manually skip.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% CHAPTER TEXT BEGINS %%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Please add the text of your chapter here. SFI Press typically leaves sections unnumbered, using \section*{}, unless numerous cross-references within the chapter are required.
+
+\noindent Your chapter text can be added here. 
+% If your chapter includes visuals, please comment in and use the following formatting for any figures, loading your images in the Graphics folder.
+%\begin{figure}
+%    \centering
+%    \includegraphics[\textwidth]{Graphics/FILENAME}
+%    \caption{Caption}
+%    \label{fig:placeholder}
+%\end{figure}
+ {\glyphabet{E}}
+% The end glyph will appear at the end of the final sentence of your main text, separated from the period by a single space.
+
+% If you wish to include acknowledgments, add a final unnumbered section by commenting in the line below this one and adding your acknowledgments.
+% \section*{Acknowledgments}
+
+% Thank you for being a part of this project! If you have any questions about this template or formatting more generally, please reach out to the SFI Press team at sfipress@santafe.edu
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% CHAPTER BIBLIOGRAPHY %%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\vspace{1in}
+\printbibliography[heading=bibliographysection,title={References}]
+
+\end{refsection} 
+
+\newpage
+
+
+
+
