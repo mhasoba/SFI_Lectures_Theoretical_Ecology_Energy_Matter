@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="437" viewBox="0 0 500 437">
+<title>Carbon flows through two hypothetical lakes</title>
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#333"/></marker></defs>
+<style>text{{font-family:DejaVu Sans;font-size:13px;text-anchor:middle}} .heading{{font-weight:bold;font-size:14px}} .pool{{fill:#eee;stroke:#444}} .flow{{stroke:#333;stroke-width:1.5;marker-end:url(#tip)}}</style>
+<text class="heading" x="250" y="17">Sugar input {without[supply]:.1f}  =  export {without[sugar]:.1f}  +  uptake {without[uptake]:.1f}</text>
+<text class="" x="250" y="40">First bacterium exports {without[export1]:.1f} as biomass, respires {without[resp1]:.1f}</text>
+<text class="" x="250" y="61">and releases {without[release]:.1f} as by-product</text>
+<path d="M12 76H488 M250 87V427" stroke="#999"/>
+<text class="heading" x="125" y="103">Without grazer</text>
+<rect class="pool" x="21" y="120" width="208" height="28" rx="4"/>
+<text class="heading" x="125" y="139">By-product release  {without[release]:.1f}</text>
+<text class="" x="171" y="171">{without[product]:.1f} exported</text>
+<path class="flow" d="M64 149V187"/>
+<rect class="pool" x="21" y="190" width="208" height="28" rx="4"/>
+<text class="heading" x="125" y="209">Specialist uptake  {without[specialist]:.1f}</text>
+<text class="" x="155" y="240">{without[resp2]:.1f} respired</text>
+<text class="" x="155" y="260">{without[export2]:.1f} biomass exported</text>
+<path d="M14 365h222" stroke="#444"/>
+<text class="heading" x="125" y="387">Biomass export  {without[biomass]:.1f}</text>
+<text class="" x="125" y="407">Dissolved export  {without[dissolved]:.1f}</text>
+<text class="" x="125" y="427">Respiration  {without[respiration]:.1f}</text>
+<text class="heading" x="375" y="103">With grazer</text>
+<rect class="pool" x="271" y="120" width="208" height="28" rx="4"/>
+<text class="heading" x="375" y="139">By-product release  {with_grazer[release]:.1f}</text>
+<text class="" x="421" y="171">{with_grazer[product]:.1f} exported</text>
+<path class="flow" d="M314 149V187"/>
+<rect class="pool" x="271" y="190" width="208" height="28" rx="4"/>
+<text class="heading" x="375" y="209">Specialist uptake  {with_grazer[specialist]:.1f}</text>
+<text class="" x="399" y="240">{with_grazer[resp2]:.2f} respired</text>
+<text class="" x="399" y="260">{with_grazer[export2]:.2f} biomass exported</text>
+<path class="flow" d="M289 219V276"/>
+<rect class="pool" x="271" y="279" width="208" height="28" rx="4"/>
+<text class="heading" x="375" y="298">Grazer uptake  {with_grazer[grazing]:.2f}</text>
+<text class="" x="399" y="329">{with_grazer[resp3]:.2f} respired</text>
+<text class="" x="399" y="349">{with_grazer[export3]:.2f} biomass exported</text>
+<path d="M264 365h222" stroke="#444"/>
+<text class="heading" x="375" y="387">Biomass export  {with_grazer[biomass]:.1f}</text>
+<text class="" x="375" y="407">Dissolved export  {with_grazer[dissolved]:.1f}</text>
+<text class="" x="375" y="427">Respiration  {with_grazer[respiration]:.1f}</text>
+</svg>

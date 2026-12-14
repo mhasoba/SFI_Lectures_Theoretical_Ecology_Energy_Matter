@@ -8,7 +8,7 @@ If a carbon atom can cycle from lake water into an alga, through a bacterium and
 
 [Read the chapter (PDF)](preview/MatterAndEnergy.pdf) or [open the LaTeX source](manuscript/chapter.tex). The PDF includes all three figures and the references. You can read it without installing TeX or the publisher’s fonts.
 
-Our immediate aim is to send the draft to the editors for review in December. The revised chapter and working computational compendium are due in March 2027. The [compendium plan](compendium/README.md) gives the calculations behind Figure 3. The three notebooks are still to be written.
+Our immediate aim is to send the draft to the editors for review in December. The revised chapter and working computational compendium are due in March 2027. The [computational compendium](compendium/README.md) includes three worked notebooks. Start with [one consumer](compendium/notebooks/01_single_consumer.ipynb), [competition and cross-feeding](compendium/notebooks/02_two_consumers.ipynb) or [grazing and carbon export](compendium/notebooks/03_community.ipynb). The last two reproduce the calculations in Figures 2 and 3.
 
 ### Questions for Jie
 
@@ -34,7 +34,8 @@ Run these commands from the repository root.
 
 - `make` builds `build/MatterAndEnergy.pdf`. Use this command from the VS Code terminal for the publisher font configuration.
 - `make preview` builds the chapter and refreshes the tracked PDF in `preview/`. Commit that PDF with the source when sharing a new draft.
-- `make figures` exports the editable SVG files in [manuscript/figures/](manuscript/figures/) with Inkscape. If you change the two growth functions, first run `python3 scripts/plot_growth.py` (NumPy and Matplotlib) to regenerate Figure 2’s SVG. After editing an illustration, run `make figures`, check the PDF in greyscale and commit both versions.
+- `make check` runs the numerical tests and executes each notebook in a fresh kernel. Follow the [environment instructions](compendium/README.md) first.
+- `make figures` regenerates Figures 2 and 3 from the [models](compendium/models.py), then exports all three SVGs to PDF with Inkscape. Edit Figure 1 directly in [lake-budget.svg](manuscript/figures/lake-budget.svg). For the other two use the [growth plot script](scripts/plot_growth.py) and [carbon budget template](scripts/community-fluxes.svg.in). Check the PDFs in greyscale and commit both formats when the figures change.
 - `make clean` removes the generated build directory. Run `make` again for a fresh preview.
 
 Keep correspondence and editorial examples in `local/editorial/` and downloaded papers in `local/literature/`. Git ignores these directories, publisher fonts and build products. Cite papers through the bibliography.

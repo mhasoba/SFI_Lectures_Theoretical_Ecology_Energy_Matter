@@ -1,16 +1,36 @@
 # Matter and Energy computational compendium
 
-These three planned notebooks follow the examples in the [chapter](../manuscript/chapter.tex). Each starts with a prediction that students can check against a carbon budget.
+These three notebooks follow the examples in the [chapter](../manuscript/chapter.tex). Each starts with a prediction that students can check against a carbon budget.
 
-1. **01_single_consumer.ipynb** — Does faster growth imply a lower break-even concentration? Vary uptake and maintenance separately and track carbon in sugar, biomass and carbon dioxide.
-2. **02_two_consumers.ipynb** — Which consumer can invade when rare? Compare the growth curves at two water replacement rates, then follow a by-product through both consumers.
-3. **03_community.ipynb** — How does a third consumer affect carbon retention? Compare communities receiving the same inputs and account for carbon respired, retained and exported.
+1. [01_single_consumer](notebooks/01_single_consumer.ipynb) — Does faster growth imply a lower break-even concentration? Vary uptake and maintenance separately and track carbon in sugar, biomass and carbon dioxide.
+2. [02_two_consumers](notebooks/02_two_consumers.ipynb) — Which consumer can invade when rare? Compare the growth curves at two water replacement rates, then follow a by-product through both consumers.
+3. [03_community](notebooks/03_community.ipynb) — How does a third consumer affect carbon retention? Compare communities receiving the same inputs and account for carbon respired, retained and exported.
 
-Add notebooks under `notebooks/`, shared model code under `scripts/` and input data with source information under `data/` as the examples are developed. Keep downloaded caches in `data/cache/`.
+## Run the notebooks
+
+From the repository root on Linux with Python 3.14, create an environment for this chapter. The [requirements](requirements.txt) record the versions tested on Linux x86-64.
+
+```sh
+python3.14 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r compendium/requirements.txt
+make check
+python -m jupyterlab compendium/notebooks
+```
+
+Open a notebook, select the Python 3 kernel from this environment and run the cells in order. Each notebook stands on its own. The saved plots show the worked examples. Run the notebook locally to use the sliders. Click **Run Interact** after changing a value. Restart the kernel and rerun the cells after editing [models.py](models.py). All examples use hypothetical parameters and require no external data.
+
+## Check the calculations
+
+Run `make check` to compare the model with the chapter and execute the notebooks without saving over your edits. The [tests](test_models.py) check the two competition outcomes, the limiting case of equal growth, the invasion threshold with cross-feeding, both lake budgets, local stability and carbon conservation during changes in grazer yield.
+
+To refresh the saved plots and numbers for review, run `python scripts/check_notebooks.py --save-examples`. This overwrites the notebook outputs.
+
+Run `make figures` with Inkscape installed to regenerate the chapter figures. Figure 2 uses the two growth curves. Choosing a yield of 0.5 for each species gives one way of separating the products of yield and uptake capacity or maintenance in those curves. The invasion calculation treats the contribution from the by-product as additive. Figure 3 uses a specialist that consumes only the by-product. Its [drawing template](../scripts/community-fluxes.svg.in) rounds the calculated fluxes for display.
 
 ## Reproducing the two lake budgets in Notebook 3
 
-Use a separate hypothetical parameter set for Figure 3. Concentrations are in mg C per litre, time in days and fluxes in mg C per litre per day. Water replacement is $D=0.3$ and incoming sugar concentration is 40. The following rates are per unit of the corresponding consumer biomass.
+We use a separate hypothetical parameter set for Figure 3. Concentrations are in mg C per litre, time in days and fluxes in mg C per litre per day. Water replacement is $D=0.3$ and incoming sugar concentration is 40. The following rates are per unit of the corresponding consumer biomass.
 
 - The first bacterium takes up $q_1=1.0875R/(3+R)$, releases a fifth as by-product and grows at $g_1=0.6(0.8q_1-0.1)$. Thus $F=0.2q_1 B_1$.
 - The specialist takes up $q_2=5.4P/(32/3+P)$ and grows at $g_2=0.625(q_2-0.12)$. These parameter values stay fixed across the two lakes.
