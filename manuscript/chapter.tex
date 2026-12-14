@@ -155,7 +155,14 @@ At \(R=2\) both species grow at the same rate. Above this concentration species 
 
 Now let \(D=0.3\) per day and suppose the inflow concentration is 4 mg C per litre. Solving \(g_1(R)=0.3\) gives \(R_1^*=0.75\). Could species 2 increase when rare in this lake? At this concentration its growth rate is about \(0.329\) per day. After allowing for outflow it gains about \(2.9\%\) of its biomass per day. Try the argument the other way round. Species 2 on its own leaves \(R_2^*=2/3\), at which species 1 grows at only \(0.264\) per day.
 
-Thus the species which grows more slowly when sugar is plentiful can exclude its competitor. With a single shared limiting resource, increasing growth functions and constant losses, the consumer with the lower break-even concentration can invade the other at equilibrium \parencite{tilman1977}. For both to persist at a constant positive biomass, the same \(R\) would have to satisfy both growth requirements. This is a fairly restrictive condition. What happens to the ranking if water replacement increases to \(0.6\) per day? Check first that the inflow can sustain either species on its own.
+Thus the species which grows more slowly when sugar is plentiful can exclude its competitor. With a single shared limiting resource, increasing growth functions and constant losses, the consumer with the lower break-even concentration can invade the other at equilibrium \parencite{tilman1977}. For both to persist at a constant positive biomass, the same \(R\) would have to satisfy both growth requirements. This is a fairly restrictive condition. What happens to the ranking if water replacement increases to \(0.6\) per day? Check first that the inflow can sustain either species on its own, then compare your answer with Figure~\ref{fig:thresholds}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{growth-thresholds.pdf}
+\caption{Which species can live on less sugar? Each panel enlarges a different part of the same two hypothetical growth curves (equation~\ref{eq:two-curves}). The horizontal line gives the rate at which cells leave the lake. Read the break-even concentration where each curve crosses this line (filled circle for species 1, open square for species 2). At the lower replacement rate species 2 leaves less sugar. At the higher rate species 1 does.}
+\label{fig:thresholds}
+\end{figure}
 
 What became of the two diatoms we met earlier? Across 76 competition experiments, \textcite{tilman1977} found that \emph{Asterionella} dominated when phosphate limited both species, and \emph{Cyclotella} when silicate limited both. They coexisted when a different resource limited each species. Which step in our argument about a single \(R\) can we no longer make? For a more general treatment of how differences in body size affect competition for resources, see \textcite{saavedra2025}.
 
@@ -202,25 +209,14 @@ The argument assumes that all three species persist. A grazer arriving in the la
 
 Let us work backwards from two hypothetical sets of measurements at steady state. All fluxes below are in mg C per litre per day. In both lakes 12 units of sugar carbon enter and 2 leave unused. As in our earlier example, the first bacterium converts the remaining 10 into 4 units of biomass, 4 of carbon dioxide and 2 of by-product. Biomass is lost only through grazing and outflow. The specialist and grazer each partition the carbon they consume between growth and respiration.
 
-In the first lake, 0.4 units of by-product leave the lake each day. The specialist must therefore take up \(2-0.4=1.6\) units. As before, it retains half and respires half. In the second lake, 0.8 units of by-product leave and the specialist takes up 1.2. Of the 0.6 units of biomass it produces, the grazer eats 0.4, retaining half and respiring the rest. Try completing the last two rows of the table before reading on.
+In the first lake, 0.4 units of by-product leave the lake each day. The specialist must therefore take up \(2-0.4=1.6\) units. As before, it retains half and respires half. In the second lake, 0.8 units of by-product leave and the specialist takes up 1.2. Of the 0.6 units of biomass it produces, the grazer eats 0.4, retaining half and respiring the rest. Before looking at Figure~\ref{fig:community-fluxes}, calculate how much living biomass leaves each lake and how much carbon the community respires.
 
-\begin{center}
-\small
-\begin{tabular}{lrr}
-\toprule
-Carbon flux & Without grazer & With grazer \\
-\midrule
-Sugar exported & 2.0 & 2.0 \\
-By-product exported & 0.4 & 0.8 \\
-First bacterium exported & 4.0 & 4.0 \\
-Specialist exported & 0.8 & 0.2 \\
-Grazer exported & 0.0 & 0.2 \\
-\midrule
-Total living biomass exported & 4.8 & 4.4 \\
-Community respiration & 4.8 & 4.8 \\
-\bottomrule
-\end{tabular}
-\end{center}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{community-fluxes.pdf}
+\caption{Where do the 12 units of incoming sugar carbon go? Both lakes receive the same input and the first bacterium partitions it in the same way. Follow the two units of by-product down each column. The shaded boxes show transfers within the lake. The three fluxes at the foot of each column account for the entire input at steady state. Dissolved export includes unused sugar and unused by-product. All fluxes are in mg C per litre per day.}
+\label{fig:community-fluxes}
+\end{figure}
 
 The grazer respires exactly as much carbon as the specialist has ceased to respire. We could have measured community respiration perfectly and missed the change altogether. Separating the dissolved and particulate organic carbon in the outflow would have told us considerably more.
 
@@ -240,6 +236,36 @@ In a freshwater reservoir experiment, \textcite{simek2001} found that bacterial 
 Now imagine that we had only the cell counts before and after grazing increased. What would we have to assume to infer that biomass had fallen in the same proportion? And even with good estimates of biomass, could we infer how much carbon had left as dissolved organic matter without measuring respiration or the change in the other carbon pools?
 
 \noindent\emph{Compendium: see Notebook 3 (community) to compare the two carbon budgets and follow the change in the by-product pool as grazing increases.}
+
+\section*{Common pitfalls}
+
+\noindent\textbf{Whose carbon use efficiency?} Suppose the specialist takes up all the carbon released by the first bacterium. For the first bacterium this carbon has left the cell. For the community it is still available. Draw a boundary around the organisms whose efficiency you want to estimate, then mark every flux that crosses it. If you include an internal transfer in the denominator, the same carbon atom may enter your calculation twice.
+
+\medskip
+\noindent\textbf{Inferring a mechanism from a growth curve.} Suppose you know the maximum growth rate and the break-even concentration of a species. Can you now work out its maintenance cost? Try doubling both \(q_{\max}\) and \(m\) and halving \(Y\) in our model, leaving \(K\) alone. The entire growth curve stays the same! The two populations would, however, deplete sugar at different rates at the same biomass and sugar concentration. A measurement of that flux would help distinguish the two explanations.
+
+\medskip
+\noindent\textbf{Applying a steady-state budget to a changing lake.} After a pulse of organic matter from the catchment, inputs may exceed the sum of respiration and export. Before attributing the difference to an error in either flux, look at the left-hand side of equation~\ref{eq:community-budget}. How much carbon accumulated between your two sampling dates? In a sunlit lake you would also have to put algal carbon fixation back into the organic carbon budget.
+
+\section*{Back to the lake}
+
+By evening the carbon atom we followed at the start of this chapter may again be dissolved carbon dioxide. What would it take to repeat its journey tomorrow? The alga has to do work to incorporate it into sugar again. The light that powered yesterday's fixation is no longer available to do that work. And if we wanted to know how much of tomorrow's production would reach a grazer, following the atom through the alga alone would get us only part of the way.
+
+\par\medskip
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small
+\textbf{What to remember from this chapter}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Carbon can cycle through a lake. Each round of photosynthetic carbon fixation requires a fresh supply of energy.
+\item A cell can take up carbon and respire all of it. To predict growth we need to know how much it costs the cell to maintain itself.
+\item The consumer that grows fastest when food is plentiful may leave more food behind at equilibrium than a slower-growing competitor.
+\item A by-product links the carbon budget of one consumer to the resource supply of another. Two species can compete for one resource and feed one another at the same time.
+\item Two communities with the same respiration rate can export different amounts of living biomass. To find out where the carbon went, account for the changes in stocks as well as the fluxes across the boundary.
+\end{itemize}
+\end{minipage}}
+\par\medskip
 
 \printbibliography[heading=bibliographysection,title={References}]
 \end{refsection}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="437" viewBox="0 0 500 437">
+<title>Carbon flows through two hypothetical lakes</title>
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#333"/></marker></defs>
+<style>text{font-family:DejaVu Sans;font-size:13px;text-anchor:middle} .heading{font-weight:bold;font-size:14px} .pool{fill:#eee;stroke:#444} .flow{stroke:#333;stroke-width:1.5;marker-end:url(#tip)}</style>
+<text class="heading" x="250" y="17">Sugar input 12.0  =  export 2.0  +  uptake 10.0</text>
+<text class="" x="250" y="40">First bacterium exports 4.0 as biomass, respires 4.0</text>
+<text class="" x="250" y="61">and releases 2.0 as by-product</text>
+<path d="M12 76H488 M250 87V427" stroke="#999"/>
+<text class="heading" x="125" y="103">Without grazer</text>
+<rect class="pool" x="21" y="120" width="208" height="28" rx="4"/>
+<text class="heading" x="125" y="139">By-product  2.0</text>
+<text class="" x="171" y="171">0.4 exported</text>
+<path class="flow" d="M64 149V187"/>
+<rect class="pool" x="21" y="190" width="208" height="28" rx="4"/>
+<text class="heading" x="125" y="209">Specialist uptake  1.6</text>
+<text class="" x="155" y="240">0.8 respired</text>
+<text class="" x="155" y="260">0.8 biomass exported</text>
+<path d="M14 365h222" stroke="#444"/>
+<text class="heading" x="125" y="387">Biomass export  4.8</text>
+<text class="" x="125" y="407">Dissolved export  2.4</text>
+<text class="" x="125" y="427">Respiration  4.8</text>
+<text class="heading" x="375" y="103">With grazer</text>
+<rect class="pool" x="271" y="120" width="208" height="28" rx="4"/>
+<text class="heading" x="375" y="139">By-product  2.0</text>
+<text class="" x="421" y="171">0.8 exported</text>
+<path class="flow" d="M314 149V187"/>
+<rect class="pool" x="271" y="190" width="208" height="28" rx="4"/>
+<text class="heading" x="375" y="209">Specialist uptake  1.2</text>
+<text class="" x="405" y="240">0.6 respired</text>
+<text class="" x="405" y="260">0.2 biomass exported</text>
+<path class="flow" d="M289 219V276"/>
+<rect class="pool" x="271" y="279" width="208" height="28" rx="4"/>
+<text class="heading" x="375" y="298">Grazer uptake  0.4</text>
+<text class="" x="405" y="329">0.2 respired</text>
+<text class="" x="405" y="349">0.2 biomass exported</text>
+<path d="M264 365h222" stroke="#444"/>
+<text class="heading" x="375" y="387">Biomass export  4.4</text>
+<text class="" x="375" y="407">Dissolved export  2.8</text>
+<text class="" x="375" y="427">Respiration  4.8</text>
+</svg>
