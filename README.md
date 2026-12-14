@@ -8,7 +8,7 @@ If a carbon atom can cycle from lake water into an alga, through a bacterium and
 
 Edit [the manuscript](manuscript/chapter.tex) and [bibliography](manuscript/references.bib). The [LaTeX master](manuscript/main.tex) loads the publisher’s style, the figures and the chapter. The root directive in the manuscript points LaTeX editors to this master.
 
-The draft follows carbon through a lake, develops a single consumer’s maintenance budget and then asks when two consumers can coexist. The next section will explore how a third consumer changes the fate of carbon in the community. See the [teaching outline](planning/teaching-outline.tex), [scientific outline](planning/scientific-outline.tex) and [compendium plan](compendium/README.md).
+The draft follows carbon through a lake, develops a single consumer’s maintenance budget and then asks when two consumers can coexist. A third consumer, a grazer, changes the balance between dissolved carbon and living biomass in the outflow. See the [teaching outline](planning/teaching-outline.tex), [scientific outline](planning/scientific-outline.tex) and [compendium plan](compendium/README.md).
 
 ## Building the PDF
 
