@@ -56,5 +56,109 @@ Microbes also give us a way to test explanations for those changes. MacArthur's 
 
 An ecosystem budget tells us how much carbon passes through the microbial community. What it leaves open is how that flux will change if a small, fast-growing consumer replaces a larger one, or if warming raises respiratory demand faster than uptake. A consumer--resource model lets us work from those physiological differences to a prediction about the lake. We begin with one consumer and ask how much resource it needs to sustain itself. With a second and then a third consumer, we can follow both the depletion of shared resources and the production of new ones. By the time we return to Figure~\ref{fig:lake-budget}, we will be able to unpack that single uptake arrow into processes we can measure separately.
 
+\section*{How much carbon does a bacterium need to break even?}
+
+Suppose we could measure two things in a litre of lake water over an hour. We find that the bacteria have taken up some of the sugar released by the algae, but that the total carbon in bacterial biomass has stayed much the same. Where has the carbon gone?
+
+There are several perfectly good answers. For example, the bacteria may have grown and been eaten by grazers. Let us see whether we can account for the observation even if we exclude the grazers, have just one species of bacterium and assume that none of the cells die or release organic matter. We are now left with just two possible destinations for the sugar carbon taken up by the cells in Figure~\ref{fig:lake-budget}. It can accumulate in biomass or return to the water as carbon dioxide.
+
+Even a cell which has stopped growing has work to do. Ions leak across its membrane and damaged proteins need replacing. How much sugar would the cell have to oxidise to pay for this work? Expressing the energetic cost of maintenance in units of the resource consumed allows us to put it directly into our carbon budget \parencite{pirt1965}.
+
+\subsection*{Accounting for the carbon}
+
+Call the concentrations of sugar carbon and bacterial biomass carbon \(R\) and \(B\), respectively, both in mg C per litre. Let \(q\) be the amount of sugar carbon taken up per unit of bacterial carbon per day. Thus, if we double the biomass, keeping the uptake rate per unit biomass the same, we double the rate at which sugar disappears from the water, \(qB\).
+
+Suppose that maintenance accounts for \(m\) of the \(q\) units taken up, and that a fraction \(Y\) of the remainder goes into new biomass. We assume that oxygen and mineral nutrients are plentiful. Over a short interval in which we can neglect further inputs of sugar, we have
+\begin{equation}
+  \frac{dR}{dt}=-qB, \qquad
+  \frac{dB}{dt}=Y(q-m)B .
+  \label{eq:carbon-budget}
+\end{equation}
+Here \(q\) and \(m\) both have units of inverse time and \(Y\) is dimensionless. How much carbon should we find returning to the water as carbon dioxide? Add the two equations. The rate at which carbon disappears from the two organic pools is
+\begin{equation}
+  -\frac{d(R+B)}{dt}=\big[m+(1-Y)(q-m)\big]B .
+  \label{eq:respiration}
+\end{equation}
+The first term pays for maintenance and the second accounts for respiration associated with growth. At \(q=m\) all the sugar taken up is respired. We have just accounted for our observation without losing a single bacterium!
+
+There is a useful distinction here. If the bacteria take up ten units of carbon, use two for maintenance and convert half of the remaining eight into biomass, their realised carbon use efficiency is \(4/10\). Now halve uptake, keeping maintenance and \(Y\) the same. How much has the efficiency changed? Only three units are left after maintenance, so the fraction retained falls to \(1.5/5=0.3\), even though the yield on the carbon available for growth is still \(0.5\).
+
+\subsection*{What sets the break-even concentration?}
+
+As the cells deplete the sugar we would expect uptake to slow down. At the other extreme, supplying twice as much sugar to a cell whose uptake machinery is already working flat out will make very little difference. A simple function which captures both features is
+\begin{equation}
+  q(R)=q_{\max}\frac{R}{K+R},
+  \label{eq:uptake}
+\end{equation}
+where \(K\) is the concentration at which uptake reaches half its maximum rate \(q_{\max}\). At a given \(R\), the specific growth rate of the population is \(g=Y[q(R)-m]\). If \(R\) stays approximately constant and \(g>0\), biomass doubles in time \(\ln(2)/g\). In our litre of water the cells themselves will progressively change \(R\), and hence their own doubling time.
+
+How far can the bacteria draw the sugar concentration down before growth ceases? Setting \(q(R)=m\) and rearranging gives the break-even concentration
+\begin{equation}
+  R^*=K\frac{m}{q_{\max}-m}, \qquad q_{\max}>m .
+  \label{eq:break-even}
+\end{equation}
+If maximum uptake barely covers maintenance, even quite a high concentration of sugar may be insufficient for growth. Notice also that \(R^*\) tells us when biomass stops increasing. Uptake continues at this point, so \(R\) is still falling. To follow the cells further we would have to specify how they meet a shortfall, for example by drawing on reserves. We shall use this budget only up to that point.
+
+\subsection*{Does a larger cell need more sugar?}
+
+More sugar per cell, or a higher concentration of sugar in the water? Consider two spherical cells, one twice the radius of the other. The larger cell has four times the surface area and eight times the volume. Suppose that maximum uptake is proportional to membrane area and biomass to volume. The larger cell can then take up four times as much sugar per day, but only half as much per unit biomass.
+
+If maintenance scales with volume and \(K\) is the same for both cells, the larger cell needs a higher ambient sugar concentration to break even. Now suppose most of the maintenance cost comes from pumping ions back across the membrane and scales with area. In this case \(m\) also halves on a biomass basis. Substitute these changes into equation~\ref{eq:break-even}. The size difference in \(R^*\) disappears. The geometry is the same in both arguments. What we assumed about the work the cell does has changed the ecological prediction.
+
+We can ask much the same question about temperature. Suppose warming doubles both \(q_{\max}\) and \(m\), leaving \(K\) and \(Y\) unchanged. At a given resource concentration above break-even the population now doubles in half the time, yet it breaks even at exactly the same concentration as before. If maintenance increases proportionately more than maximum uptake, \(R^*\) rises. Measuring growth only when sugar is plentiful could therefore tell us very little about which consumer can continue growing as the resource runs out.
+
+\noindent\emph{Compendium: see Notebook 1 (one consumer) to follow the carbon in the three pools and compare the effects of changing uptake and maintenance separately.}
+
+\section*{Which consumer gets the carbon?}
+
+Suppose that two bacterial species use the same sugar. When sugar is abundant, species 1 grows nearly twice as fast as species 2. A little later in the day we find that species 2 is increasing in relative abundance. Can we explain this simply in terms of what the two species have done to the sugar concentration in the intervening period?
+
+There is a small complication. In our litre of water the sugar will eventually run out. If we want to ask which species can persist in the lake, we need to put back two arrows we left out of Figure~\ref{fig:lake-budget}, namely runoff and outflow.
+
+\subsection*{Living with the consequences of your own uptake}
+
+Imagine a well-mixed lake of constant volume. Water enters with a sugar concentration \(R_{\mathrm{in}}\) and leaves carrying sugar and bacteria at their concentrations in the lake. For simplicity, assume that the inflow brings in no bacteria and that this is the only supply of sugar. If the daily inflow is a tenth of the lake volume, the fractional rate of water replacement, \(D\), is \(0.1\) per day. Each population must now grow fast enough to replace the biomass leaving the lake.
+
+Let \(B_1\) and \(B_2\) be the biomass carbon concentrations of our two species. Giving each its own uptake and growth functions from the previous section, we can write
+\begin{equation}
+  \frac{dR}{dt}=D(R_{\mathrm{in}}-R)-q_1(R)B_1-q_2(R)B_2 .
+  \label{eq:shared-sugar}
+\end{equation}
+For either species \(i\), the corresponding biomass budget is
+\begin{equation}
+  \frac{dB_i}{dt}=[g_i(R)-D]B_i, \qquad
+  g_i(R)=Y_i[q_i(R)-m_i] .
+  \label{eq:consumer-loss}
+\end{equation}
+Where is the competition in these equations? Try covering up equation~\ref{eq:shared-sugar}. There is no mention of species 2 in the equation for species 1! Each species affects the other through the change it brings about in \(R\).
+
+Suppose species 1 has been on its own long enough for both its biomass and the sugar concentration to settle down. Call the concentration it leaves behind \(R_1^*(D)\). Since \(B_1\) is positive and constant, \(g_1(R_1^*)=D\). The cells are growing even though the population has stopped increasing. In fact, the uptake required per unit biomass is now \(m_1+D/Y_1\). This explains why the yield, which dropped out of equation~\ref{eq:break-even}, matters once water flows through the lake.
+
+\subsection*{A prediction from two growth curves}
+
+Consider the following hypothetical growth curves. Measure \(R\) in mg C per litre and the rates in days\(^{-1}\).
+\begin{equation}
+  g_1(R)=\frac{2R}{3+R}-0.1, \qquad
+  g_2(R)=\frac{R}{1+R}-0.1 .
+  \label{eq:two-curves}
+\end{equation}
+At \(R=2\) both species grow at the same rate. Above this concentration species 1 grows faster. Below it species 2 grows faster, over the range where both can meet maintenance. So the change in relative abundance we started with could occur simply because the bacteria have drawn \(R\) below 2.
+
+Now let \(D=0.3\) per day and suppose the inflow concentration is 4 mg C per litre. Solving \(g_1(R)=0.3\) gives \(R_1^*=0.75\). Could species 2 increase when rare in this lake? At this concentration its growth rate is about \(0.329\) per day. After allowing for outflow it gains about \(2.9\%\) of its biomass per day. Try the argument the other way round. Species 2 on its own leaves \(R_2^*=2/3\), at which species 1 grows at only \(0.264\) per day.
+
+Thus the species which grows more slowly when sugar is plentiful can exclude its competitor. With a single shared limiting resource, increasing growth functions and constant losses, the consumer with the lower break-even concentration can invade the other at equilibrium \parencite{tilman1977}. For both to persist at a constant positive biomass, the same \(R\) would have to satisfy both growth requirements. This is a fairly restrictive condition. What happens to the ranking if water replacement increases to \(0.6\) per day? Check first that the inflow can sustain either species on its own.
+
+\subsection*{What if one consumer makes a resource for the other?}
+
+Recall the observation of \textcite{goldford2018} that several consumers persisted on a single supplied carbon source. We have just seen why this is interesting. How many resources would we count if we drew the boundary around the inflow? How many would we count inside the community?
+
+Let us first follow the carbon through a single transfer, ignoring outflow for the moment. Suppose species 1 releases some of the carbon it takes up as an organic by-product. Of every ten units of sugar carbon taken up, let four go into biomass, four into carbon dioxide and two into the by-product. If a second consumer takes up both units of by-product, retains one and respires the other, the community has produced five units of biomass carbon and five of carbon dioxide. Adding up the two uptake fluxes gives twelve. Which of these numbers would you use to calculate the fraction of the original sugar carbon retained in biomass? The answer is \(5/10\). We counted the same two units first as uptake of sugar and then as uptake of the by-product.
+
+Does this transfer suffice for coexistence? Put the outflow back in and consider a specialist which can use only the by-product. If the producer alone releases \(F\) units of by-product carbon per litre per day at equilibrium, what concentration \(P\) should we expect? With no other sources or sinks, \(F=DP\), so \(P=F/D\). The specialist can increase when rare if its growth at that concentration exceeds \(D\). As it increases it draws down the by-product, leaving the sugar supply to species 1 unaffected. Provided the producer can itself persist and the by-product has no effect on it, the two populations can now replace their losses on different resources.
+
+Our original species 2, however, could also use sugar. If it continues to do so, it can depress the very population on which it depends for the by-product. We would then have to ask a second question. Can the producer recover when rare in a lake dominated by species 2? In the numerical example above, species 1 already fails this test at \(D=0.3\) if its growth curve stays the same. Finding carbon from one species in another tells us that cross-feeding occurs. Predicting coexistence also requires us to account for what each consumer leaves behind.
+
+\noindent\emph{Compendium: see Notebook 2 (two consumers) to compare the growth curves, vary water replacement and trace the fate of the by-product.}
+
 \printbibliography[heading=bibliographysection,title={References}]
 \end{refsection}

@@ -6,7 +6,7 @@
     <marker id="energy" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#8b4c17"/></marker>
     <style>
       text {font-family: "DejaVu Sans", sans-serif;fill:#1b3336;font-size:14px}
-      .label {font-size:16px;font-weight:bold;text-anchor:middle}
+      .label {font-size:14px;font-weight:bold;text-anchor:middle}
       .pool {fill:#eff4f2;stroke:#183b41;stroke-width:1.4}
       .flow {fill:none;stroke:#183b41;stroke-width:2.4;marker-end:url(#carbon)}
       .transfer {fill:none;stroke:#8b4c17;stroke-width:2.5;stroke-dasharray:5 4;marker-end:url(#energy)}
@@ -19,22 +19,22 @@
     <text x="39" y="68" class="outside">Lake water</text>
   </g>
   <g id="pools">
-    <rect class="pool" x="49" y="89" width="146" height="53" rx="5"/>
+    <rect class="pool" x="42" y="89" width="160" height="53" rx="5"/>
     <text class="label" x="122" y="112">Dissolved</text><text class="label" x="122" y="132">inorganic carbon</text>
     <rect class="pool" x="298" y="89" width="126" height="53" rx="5"/>
     <text class="label" x="361" y="121">Algae</text>
-    <rect class="pool" x="298" y="218" width="126" height="54" rx="5"/>
+    <rect class="pool" x="289" y="218" width="144" height="54" rx="5"/>
     <text class="label" x="361" y="241">Dissolved</text><text class="label" x="361" y="261">organic matter</text>
     <rect class="pool" x="49" y="218" width="146" height="54" rx="5"/>
     <text class="label" x="122" y="251">Bacteria</text>
   </g>
   <g id="carbon-fluxes">
-    <path class="flow" d="M195 117H294"/><text x="246" y="108" text-anchor="middle">fixation</text>
+    <path class="flow" d="M202 117H294"/><text x="246" y="108" text-anchor="middle">fixation</text>
     <path class="flow" d="M361 142V214"/><text x="371" y="182">release</text>
-    <path class="flow" d="M298 245H199"/><text x="247" y="235" text-anchor="middle">uptake</text>
+    <path class="flow" d="M289 245H199"/><text x="247" y="235" text-anchor="middle">uptake</text>
     <path class="flow" d="M122 218V146"/><text x="132" y="184">respiration</text>
-    <path class="flow" d="M501 232H428"/><text x="476" y="221" text-anchor="middle">runoff</text>
-    <path class="flow" d="M424 261H501"/><text x="478" y="281" text-anchor="middle">outflow</text>
+    <path class="flow" d="M501 232H437"/><text x="476" y="221" text-anchor="middle">runoff</text>
+    <path class="flow" d="M433 261H501"/><text x="478" y="281" text-anchor="middle">outflow</text>
   </g>
   <g id="energy-transfers">
     <path class="transfer" d="M361 29V85"/><text class="outside" x="361" y="21" text-anchor="middle">Sunlight</text>
