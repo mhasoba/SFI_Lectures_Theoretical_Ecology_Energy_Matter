@@ -4,9 +4,9 @@ import os
 import subprocess
 import xml.etree.ElementTree as ET
 
-chapter = Path(__file__).resolve().parents[1]
-template = chapter.parent / "SFI_Theoretical_Lectures_in_Ecology_Template_for_Contributors"
-output = chapter / "build"
+root = Path(__file__).resolve().parents[1]
+template = root / "template"
+output = root / "build"
 output.mkdir(exist_ok=True)
 
 # XeTeX resolves filenames with kpathsea and family names with fontconfig.
@@ -20,7 +20,7 @@ reject = ET.SubElement(ET.SubElement(config, "selectfont"), "rejectfont")
 ET.SubElement(reject, "glob").text = "*.woff*"
 ET.SubElement(config, "dir").text = str(template)
 for filename in ("cmunbmr.otf", "Kurier-Regular.otf"):
-    font = subprocess.check_output(["kpsewhich", filename], text=True).strip()
+    font = subprocess.run(["kpsewhich", filename], stdout=subprocess.PIPE, text=True).stdout.strip()
     if font:
         ET.SubElement(config, "dir").text = str(Path(font).parent)
 config_path = output / "fonts.conf"
@@ -32,6 +32,6 @@ for key in ("TEXINPUTS", "OPENTYPEFONTS"):
 
 subprocess.run(
     ["latexmk", "-xelatex", "-halt-on-error", "-interaction=nonstopmode",
-     f"-outdir={output}", "MatterAndEnergy.tex"],
-    cwd=chapter, env=build_env, check=True,
+     f"-outdir={output}", "-jobname=MatterAndEnergy", "main.tex"],
+    cwd=root / "manuscript", env=build_env, check=True,
 )

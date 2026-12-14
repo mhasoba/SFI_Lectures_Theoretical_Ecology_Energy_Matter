@@ -1,6 +1,5 @@
 # Editorial correspondence, reference copies and publisher fonts
-/other_info/
-/refs/
+/local/
 *.otf
 
 # Local accounts, tools and environments
@@ -16,9 +15,9 @@ __pycache__/
 .DS_Store
 
 # Regenerable builds, local data downloads and video rushes
-/chapter/build/
-/chapter/data/cache/
-/chapter/videos/raw/
+/build/
+/compendium/data/cache/
+/compendium/videos/raw/
 *.aux
 *.bbl
 *.bcf
@@ -32,3 +31,8 @@ __pycache__/
 *.xdv
 *.synctex.gz
 **/MemoirTemplate.pdf
+
+/manuscript/main.pdf
+*.idx
+*.ilg
+*.ind
