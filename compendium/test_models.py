@@ -7,10 +7,40 @@ from scipy.integrate import solve_ivp
 
 from models import (Consumer, D, attack, closed, eigenvalues, equilibrium,
                     fluxes, invasion, lake, species1, species2, enrichment,
-                    entry_points, jacobian, producer, specialist)
+                    entry_points, mode_crossing, pulse_response, jacobian, producer, specialist)
 
 
 class ChapterExamples(unittest.TestCase):
+    def test_ridge(self):
+        for y in np.linspace(.05, .4, 101):
+            peak = mode_crossing(y)
+            x = equilibrium(True, y, peak/D)
+            eig = eigenvalues(x, True, y, peak/D)
+            block = jacobian(x, y, peak/D)[np.ix_([1, 3, 4], [1, 3, 4])]
+            roots = np.linalg.eigvals(block)
+            self.assertGreater(max(roots.imag), .01)
+            assert_allclose(roots.real, eig.real.max(), atol=1e-10)
+            grid = np.r_[np.geomspace(D*entry_points(y)[2]+1e-6, 180, 90),
+                         peak-.001, peak+.001]
+            self.assertLess(enrichment(grid, y)[2].max(), -eig.real.max())
+
+    def test_recovery_measures(self):
+        for y, times in [(.1, [16.49, 3.72]), (.2, [4.99, 9.19])]:
+            rates = enrichment([12, 24], y)[2]
+            assert_allclose(1/rates, times, atol=.01)
+        for I, first, last in [(12, 8.05, 7.18), (24, 3.37, 23.35)]:
+            t, states, g = pulse_response(I)
+            self.assertTrue((states > 0).all())
+            assert_allclose(t[g >= 0][0], first, atol=.04)
+            assert_allclose(t[abs(g) > .05][-1], last, atol=.04)
+        for y in (.05, .1, .2, .4):
+            threshold = 4 + 2/(3*y)
+            assert_allclose(D*entry_points(y)[-1], threshold)
+            self.assertEqual(equilibrium(yield3=y, inflow=threshold/D)[4], 0)
+            self.assertGreater(equilibrium(yield3=y, inflow=(threshold+.001)/D)[4], 0)
+        with self.assertRaises(ValueError):
+            pulse_response(12, percent=0)
+
     def test_closed_litre(self):
         for u in np.arange(1, 3.01, .25):
             for m in np.arange(1, 3.01, .25):

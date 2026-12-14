@@ -18,7 +18,10 @@ figures:
 	python3 scripts/plot_community.py
 	python3 scripts/plot_enrichment.py
 	@set -e; for source in manuscript/figures/*.svg; do \
-		inkscape "$(CURDIR)/$$source" --export-type=pdf --export-filename="$(CURDIR)/$${source%.svg}.pdf"; \
+		tmp=$$(mktemp -d "$(CURDIR)/manuscript/figures/export-XXXXXX"); \
+		inkscape "$(CURDIR)/$$source" --export-type=pdf --export-filename="$$tmp/export.pdf"; \
+		test -s "$$tmp/export.pdf"; \
+		mv "$$tmp/export.pdf" "$(CURDIR)/$${source%.svg}.pdf"; rmdir "$$tmp"; \
 	done
 
 clean:

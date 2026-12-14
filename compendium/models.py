@@ -121,6 +121,7 @@ def lake(t, state, yield3=.2, inflow=inflow):
 
 def jacobian(state, yield3=.2, inflow=inflow):
     """Full Jacobian, including growth directions of absent species."""
+    # For analytic rates Im f(x + ihv)/h gives the directional derivative without subtraction.
     columns = [lake(0, state + 1j*1e-20*v, yield3, inflow).imag/1e-20
                for v in np.eye(5)]
     return np.column_stack(columns)
@@ -140,3 +141,45 @@ def enrichment(inputs, yield3=.2):
     recovery = np.array([-eigenvalues(x, True, yield3, r).real.max() if x[4] > 0
                          else np.nan for r, x in zip(concentrations, stocks)])
     return stocks, respiration, recovery
+
+
+def pulse_response(supply, yield3=.2, percent=1., duration=40.):
+    """Return time, states and grazer deviation in units of the initial removal."""
+    from scipy.integrate import solve_ivp
+
+    if not 0 < percent < 100 or duration <= 0:
+        raise ValueError("Choose a removal between 0 and 100% and a positive duration.")
+    r = supply / D
+    x = equilibrium(True, yield3, r)
+    loss = percent*x[4]/100
+    start = x.copy()
+    start[4] -= loss
+    sol = solve_ivp(lake, (0, duration), start, args=(yield3, r), rtol=1e-11,
+                    atol=1e-14, max_step=.2, t_eval=np.linspace(0, duration, 1201))
+    if not sol.success:
+        raise RuntimeError(sol.message)
+    return sol.t, sol.y, (sol.y[4]-x[4])/loss
+
+
+def mode_crossing(yield3):
+    """Candidate maximum for the chapter parameters. Check dominance separately."""
+    from scipy.optimize import brentq
+
+    def condition(I):
+        x = equilibrium(True, yield3, I/D)
+        J = jacobian(x, yield3, I/D)
+        A, u, b = -J[1, 1], -J[1, 3], J[3, 1]
+        cd = -J[3, 4]*J[4, 3]
+        # Substitute z = -A/3 in the downstream characteristic polynomial.
+        return 2*A*A + 18*cd - 9*u*b
+
+    limit = D*entry_points(yield3)[2]
+    # There can be two roots at low yield. Bracket the high-input crossing.
+    if not .05 <= yield3 <= .4:
+        raise ValueError("Tested yield range is 0.05 to 0.40.")
+    hi = 180.
+    for lo in np.geomspace(hi, limit+1e-6, 100)[1:]:
+        if condition(lo) <= 0:
+            return brentq(condition, lo, hi)
+        hi = lo
+    raise ValueError("No mode crossing found.")
