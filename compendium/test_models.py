@@ -6,7 +6,8 @@ from numpy.testing import assert_allclose
 from scipy.integrate import solve_ivp
 
 from models import (Consumer, D, attack, closed, eigenvalues, equilibrium,
-                    fluxes, invasion, lake, species1, species2)
+                    fluxes, invasion, lake, species1, species2, enrichment,
+                    entry_points, jacobian, producer, specialist)
 
 
 class ChapterExamples(unittest.TestCase):
@@ -47,6 +48,53 @@ class ChapterExamples(unittest.TestCase):
         assert_allclose(.2*attack*equilibrium(False)[3]-D, .42)
         with self.assertRaises(ValueError):
             equilibrium(True, .05)
+
+    def test_entry(self):
+        bounds = [20/3, 40/3, 220/9]
+        assert_allclose(entry_points(), bounds)
+        for i, r in enumerate(bounds):
+            for delta in (-1e-5, 0, 1e-5):
+                x = equilibrium(inflow=r+delta)
+                self.assertTrue(np.all(x >= 0))
+                self.assertEqual(np.count_nonzero(x[2:]), i + int(delta > 0))
+                assert_allclose(lake(0, x, inflow=r+delta), 0, atol=1e-12)
+                rate = eigenvalues(x, inflow=r+delta).real.max()
+                if delta:
+                    self.assertLess(rate, 0)
+                else:
+                    assert_allclose(rate, 0, atol=1e-12)
+                # Evaluate the missing species on the lower branch.
+                R, P, B1, B2, _ = equilibrium(False, inflow=r+delta)
+                invader = [producer.growth(r+delta), specialist.growth(.2*(r+delta-20/3)),
+                           .2*attack*B2][i] - D
+                if delta:
+                    self.assertGreater(invader*delta, 0)
+                else:
+                    assert_allclose(invader, 0, atol=1e-12)
+        with self.assertRaises(ValueError):
+            equilibrium(inflow=-1)
+
+    def test_enrichment(self):
+        supply = D*np.array([25, 35, 40, 80])
+        states, resp, rates = enrichment(supply)
+        assert_allclose(resp, [2.55072, 4.05461, 4.8, 10.60256], atol=5e-6)
+        assert_allclose(rates, [.015282, .224746, .200364, .108836], atol=1e-6)
+        for r in np.linspace(0, 200, 401):
+            x = equilibrium(inflow=r)
+            assert_allclose(lake(0, x, inflow=r), 0, atol=1e-12)
+            f = fluxes(x, inflow=r)
+            assert_allclose(f['respiration'] + D*x.sum(), D*r)
+            if x[-1] == 0:
+                continue
+            _, P, _, B, Z = x
+            slope = 5.4*(32/3)/(32/3+P)**2
+            A, u, b = D + slope*B, 5.4*P/(32/3+P), .625*slope*B
+            c, d = attack*B, .2*attack*Z
+            J = jacobian(x, inflow=r)
+            assert_allclose(J[np.ix_([0, 2], [1, 3, 4])], 0)
+            block = J[np.ix_([1, 3, 4], [1, 3, 4])]
+            assert_allclose(np.poly(block), [1, A, c*d+u*b, A*c*d], atol=1e-12)
+            self.assertLess(np.linalg.eigvals(J).real.max(), 0)
 
     def test_transients(self):
         for y in np.linspace(.1, .4, 13):

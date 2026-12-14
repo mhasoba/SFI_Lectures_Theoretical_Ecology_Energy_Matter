@@ -16,6 +16,7 @@ check:
 figures:
 	python3 scripts/plot_growth.py
 	python3 scripts/plot_community.py
+	python3 scripts/plot_enrichment.py
 	@set -e; for source in manuscript/figures/*.svg; do \
 		inkscape "$(CURDIR)/$$source" --export-type=pdf --export-filename="$(CURDIR)/$${source%.svg}.pdf"; \
 	done

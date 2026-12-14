@@ -1,6 +1,6 @@
 # Empirical examples for Matter and Energy
 
-The [second draft](../preview/MatterAndEnergy.pdf) runs to 22 pages, with references starting on page 20. The editors suggested roughly 4,000 words and set a limit of 25 pages before references for review. These notes explain how the examples in the [manuscript](../manuscript/chapter.tex) bear on the model predictions.
+The [third draft](../preview/MatterAndEnergy.pdf) runs to 22 pages, with references starting on page 20. The editors suggested roughly 4,000 words and set a limit of 25 pages before references for review. These notes explain how the examples in the [manuscript](../manuscript/chapter.tex) bear on the model predictions.
 
 ## 1. Does faster growth mean that more carbon stays in biomass?
 
@@ -27,7 +27,8 @@ The equality of respiration in the two model lakes follows from the chosen yield
 ## Figures and further reading
 
 - Figure 2 shows how the two predicted growth curves determine break-even concentrations at different rates of water replacement. The [plotting script](../scripts/plot_growth.py) gives the functions and parameter values.
-- Figure 3 compares the carbon budgets of the two model lakes. The [compendium plan](../compendium/README.md) gives the fluxes and explains how to reproduce them.
+- Figure 3 compares the carbon budgets of the two model lakes. The [compendium](../compendium/README.md) gives the fluxes and explains how to reproduce them.
+- Figure 4 tests the effect of increasing sugar supply in the same model. The [community notebook](../compendium/notebooks/03_community.ipynb) distinguishes slow recovery from loss of stability. The curve is a theoretical prediction.
 - The chapter points readers from the size comparison to [Saavedra et al. (2025), Ecology](https://doi.org/10.1002/ecy.70173) for the link between body size and multispecies competition.
 
 ## Scope of the local readings

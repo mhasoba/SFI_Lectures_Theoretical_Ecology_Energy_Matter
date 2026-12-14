@@ -45,20 +45,41 @@ def invasion(D, extra=0., inflow=4.):
     return species1.growth(r2) - D, species2.growth(r1) + extra - D
 
 
-# Figure 3 uses a separate parameter set.
+# Figures 3 and 4 use a separate parameter set.
 producer = Consumer(1.0875, 3, .1, .6, .2)
 specialist = Consumer(5.4, 32/3, .12, .625)
 D, inflow, attack = .3, 40., 1.35
 
 
-def equilibrium(grazed, yield3=.2):
-    """Solve the positive balances for the chosen community."""
+def entry_points(yield3=.2):
+    """Incoming sugar concentrations at zero invasion growth, in food-chain order."""
+    if not 0 < yield3 <= 1:
+        raise ValueError("Grazer yield must be in (0, 1].")
     R = producer.threshold(D)
+    P = specialist.threshold(D)
+    second = R + P / producer.leak
+    third = second + specialist.uptake(P) / (producer.leak * yield3 * attack)
+    return np.array([R, second, third])
+
+
+def equilibrium(grazed=None, yield3=.2, inflow=inflow):
+    """Auto-select the uninvadable branch, or require a grazer / exclude it."""
+    if not np.isfinite(inflow) or inflow < 0:
+        raise ValueError("Supply concentration must be finite and non-negative.")
+    R, second, third = entry_points(yield3)
+    # Treat round-off at a branch intersection as zero invader biomass.
+    tol = 16 * np.finfo(float).eps * max(1., inflow)
+    if grazed and inflow <= third + tol:
+        raise ValueError("Grazer cannot persist at this supply and yield.")
+    if inflow <= R + tol:
+        return np.array([inflow, 0., 0., 0., 0.])
     B1 = D * (inflow - R) / producer.uptake(R)
     F = producer.leak * producer.uptake(R) * B1
+    if inflow <= second + tol:
+        return np.array([R, F/D, B1, 0., 0.])
+    if grazed is None:
+        grazed = inflow > third + tol
     if grazed:
-        if not 0 < yield3 <= 1:
-            raise ValueError("Grazer yield must be in (0, 1].")
         B2 = D / (yield3 * attack)
         # F = D*P + q2(P)*B2 gives a quadratic with one positive root.
         b = D * specialist.K + specialist.qmax * B2 - F
@@ -73,7 +94,7 @@ def equilibrium(grazed, yield3=.2):
     return np.array([R, P, B1, B2, B3])
 
 
-def fluxes(state, yield3=.2):
+def fluxes(state, yield3=.2, inflow=inflow):
     R, P, B1, B2, B3 = state
     U = producer.uptake(R)*B1
     F = producer.leak*U
@@ -88,9 +109,9 @@ def fluxes(state, yield3=.2):
                 biomass=D*(B1+B2+B3), dissolved=D*(R+P), respiration=C1+C2+C3)
 
 
-def lake(t, state, yield3=.2):
+def lake(t, state, yield3=.2, inflow=inflow):
     R, P, B1, B2, B3 = state
-    f = fluxes(state, yield3)
+    f = fluxes(state, yield3, inflow)
     return np.array([D*(inflow-R) - f['uptake'],
                      f['release'] - D*P - f['specialist'],
                      (producer.growth(R)-D)*B1,
@@ -98,9 +119,24 @@ def lake(t, state, yield3=.2):
                      yield3*f['grazing'] - D*B3])
 
 
-def eigenvalues(state, grazed, yield3=.2):
-    """Complex-step Jacobian restricted to the species present."""
-    n = 5 if grazed else 4
-    columns = [lake(0, state + 1j*1e-20*v, yield3).imag[:n]/1e-20
-               for v in np.eye(5)[:n]]
-    return np.linalg.eigvals(np.column_stack(columns))
+def jacobian(state, yield3=.2, inflow=inflow):
+    """Full Jacobian, including growth directions of absent species."""
+    columns = [lake(0, state + 1j*1e-20*v, yield3, inflow).imag/1e-20
+               for v in np.eye(5)]
+    return np.column_stack(columns)
+
+
+def eigenvalues(state, grazed=True, yield3=.2, inflow=inflow):
+    """Full spectrum by default. grazed=False excludes only the grazer."""
+    J = jacobian(state, yield3, inflow)
+    return np.linalg.eigvals(J if grazed else J[:4, :4])
+
+
+def enrichment(inputs, yield3=.2):
+    """External carbon fluxes in, stocks, respiration and full-chain return rates out."""
+    concentrations = np.asarray(inputs) / D
+    stocks = np.array([equilibrium(yield3=yield3, inflow=r) for r in concentrations])
+    respiration = fluxes(stocks.T, yield3, concentrations)['respiration']
+    recovery = np.array([-eigenvalues(x, True, yield3, r).real.max() if x[4] > 0
+                         else np.nan for r, x in zip(concentrations, stocks)])
+    return stocks, respiration, recovery

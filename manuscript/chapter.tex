@@ -24,9 +24,9 @@ Samraat Pawar and Jie Deng
 \setlength{\itemsep}{0pt}
 \item Trace a carbon atom and account for the energy transfers along its path.
 \item Use cell size and temperature to predict when a consumer can cover its maintenance costs.
-\item Predict how adding a consumer changes the resources available to its neighbours and the fate of carbon in the community.
+\item Predict when an extra supply of sugar will support another consumer and how quickly the community will recover from a small disturbance.
 \end{itemize}
-\textbf{Why it matters}\quad A lake may receive the same inputs on two successive days, yet retain different amounts of carbon in living biomass. To explain the difference we need to know what its organisms do with those inputs.
+\textbf{Why it matters}\quad Suppose we double the supply of sugar to a lake. Will more species be able to live there? Will the community recover faster if we remove some of the grazers?
 \end{minipage}}
 
 \section*{Where does a carbon atom go?}
@@ -44,32 +44,32 @@ Now follow the sugar into the bacterium. Some of its carbon becomes bacterial bi
 \end{figure}
 
 \section*{From a cell to a lake}
-At the scale of the biosphere, \textcite{vernadsky1926} asked how living organisms redirect the movement of elements through air, water and rock. We can ask the same question of a single lake. Where do we draw its boundary? \textcite{tansley1935} drew one around a set of organisms and their physical surroundings, and called the result an ecosystem. Draw one around the lake water in Figure~\ref{fig:lake-budget}. Uptake and respiration move carbon between pools inside it, while organic matter washed in from the catchment adds carbon from outside. If uptake doubles while runoff stays constant, the lake processes its carbon faster without receiving any more.
+How do organisms redirect the movement of elements through air, water and rock? \textcite{vernadsky1926} asked this of the biosphere. To ask it of a lake, draw a boundary around the organisms and their physical surroundings, the ecosystem of \textcite{tansley1935}. In Figure~\ref{fig:lake-budget}, uptake and respiration move carbon within this boundary. Runoff brings in more. Can uptake double without any change in runoff?
 
 \textcite{lindeman1942} used a lake to ask how much of the production at one feeding level becomes available to the next. Standing biomass is a stock, in grams of carbon per square metre. Production is a flux, per square metre per day, and a small population that turns over rapidly can supply a large one. To measure such fluxes without following every organism, \textcite{odum1956} tracked dissolved oxygen in streams through day and night. Photosynthesis adds oxygen and respiration consumes it, so once exchange with the atmosphere is allowed for, the oxygen record gives the metabolism of the whole community.
 
 Suppose the alga has plenty of light and carbon dioxide but runs short of phosphorus. Making more sugar will hardly solve its problem of making new ribosomes. In the sea, \textcite{redfield1958} linked the proportions of elements in plankton to the proportions available in seawater. Organisms draw these elements down together as they grow, and decomposition returns them to the water. In this way the organisms themselves help set the nutrient supply available to their successors.
 
 \section*{Why work with microbes?}
-Look again at the arrow from dissolved organic matter to bacteria. Bacteria use part of the organic matter released into the water, and small grazers feed on them, carrying some of that production back into the food web \parencite{azam1983}. Change the fate of dissolved carbon at this one step and you change both the amount respired and the amount available to grazers.
+Bacteria take up organic matter released by algae. Small grazers eat the bacteria, returning some of that carbon to the food web \parencite{azam1983}. How much gets through?
 
-Microbes also let us test explanations for such changes. MacArthur connected the effect of one species on another to their use of shared resources \parencite{macarthur1969}. \textcite{tilman1977} put this reasoning to the test with two freshwater diatoms, using their growth on phosphate and silicate in separate cultures to predict the outcome when they grew together. But what if the organisms themselves change the number of resources available to their neighbours?
+Microbes let us test how one species affects another through shared resources \parencite{macarthur1969}. For instance, \textcite{tilman1977} used the growth of two freshwater diatoms on phosphate and silicate in separate cultures to predict the outcome when they grew together.
 
-A lake budget can tell us how much carbon passes through the microbial community. How will that flux change if a small consumer replaces a larger one, or if warming raises maintenance costs faster than uptake? We can build up an answer one consumer at a time, keeping track of what each takes up, what it costs to stay alive and what it leaves behind.
+Let us start with a single consumer and ask what it costs to stay alive.
 
 \section*{How much carbon does a bacterium need to break even?}
 
-Suppose we could measure two things in a litre of lake water over an hour. We find that the bacteria have taken up some of the sugar released by the algae, but that the total carbon in bacterial biomass has stayed much the same. Where has the carbon gone?
+In an hour the bacteria in a litre of lake water have taken up sugar, yet their biomass has hardly changed. Where has the carbon gone?
 
-The bacteria may, of course, have grown and been eaten. But suppose there are no grazers, and that the cells neither die nor release organic matter. Every unit of sugar carbon taken up must then enter biomass or return to the water as carbon dioxide.
+Perhaps the bacteria grew and were eaten. But suppose there are no grazers, and the bacteria neither die nor release organic matter. The sugar carbon must then enter biomass or return to the water as carbon dioxide.
 
-Even a cell which has stopped growing has work to do. Ions leak across its membrane and damaged proteins need replacing. Expressing the energetic cost of this maintenance in units of the resource consumed lets us put it directly into a carbon budget \parencite{pirt1965}.
+Even a cell which has stopped growing has work to do. Ions leak across its membrane and damaged proteins need replacing \parencite{pirt1965}. Suppose these jobs cost \(p_m\) joules per mg of biomass carbon per day. If the cell can put \(e\) joules per mg of sugar carbon towards maintenance, it needs \(m=p_m/e\) mg of sugar carbon per mg of biomass carbon per day. How would its requirement change on a food yielding half as much usable energy per mg of carbon?
 
 \subsection*{Accounting for the carbon}
 
 Call the concentrations of sugar carbon and bacterial biomass carbon \(R\) and \(B\), both in mg C per litre. Let \(q\) be the sugar carbon taken up per unit of bacterial carbon per day, so that sugar disappears from the water at a rate \(qB\).
 
-Suppose that maintenance accounts for \(m\) of the \(q\) units taken up, and that a fraction \(Y\) of the remainder goes into new biomass. We assume that oxygen and mineral nutrients are plentiful. Over a short interval in which we can neglect further inputs of sugar, we have
+Of the \(q\) units taken up, \(m\) pay for maintenance and a fraction \(Y\) of the remainder goes into new biomass. Assume oxygen and mineral nutrients are plentiful. Over a short interval without further sugar input,
 \begin{equation}
   \frac{dR}{dt}=-qB, \qquad
   \frac{dB}{dt}=Y(q-m)B .
@@ -82,11 +82,11 @@ Here \(q\) and \(m\) have units of inverse time and \(Y\) is dimensionless. Carb
 \end{equation}
 The first term pays for maintenance and the second accounts for respiration associated with growth. At \(q=m\) all the sugar taken up is respired. We have just accounted for our observation without losing a single bacterium!
 
-Notice that \(Y\) is not the fraction of carbon the cells retain. If they take up ten units, use two for maintenance and convert half of the remaining eight into biomass, their realised carbon use efficiency is \(4/10\). Now halve uptake, keeping \(m\) and \(Y\) the same. How much has the efficiency changed? Only three units are left after maintenance, so the fraction retained falls to \(1.5/5=0.3\). In general the realised efficiency is \(\varepsilon=Y(1-m/q)\), which rises with uptake.
+Of ten units taken up, suppose two pay for maintenance and half the remaining eight go into biomass. The yield \(Y\) is \(1/2\), but the realised carbon use efficiency is \(4/10\). Halve uptake, keeping \(m\) and \(Y\) fixed. Only three units remain after maintenance, so efficiency falls to \(1.5/5=0.3\). In general, \(\varepsilon=Y(1-m/q)\).
 
 \subsection*{What about the energy?}
 
-Our bacterium has retained four out of ten units of carbon. Has it also retained four out of ten joules? To answer this we need to know how much energy we could recover by oxidising the sugar and the new biomass. Suppose we measure the heat of combustion of each in joules per mg C. If the two values are equal, the fraction of the incoming chemical energy retained in biomass is also \(0.4\). If the biomass yields twice as much heat per mg C as the food, the same carbon budget would imply an energy fraction of \(0.8\). So even a perfect carbon balance leaves us a measurement short \parencite{roels1980}.
+Our bacterium has retained four out of ten units of carbon. Has it also retained four out of ten joules? Compare the heats of combustion of sugar and biomass in joules per mg C. If equal, the fraction of chemical energy retained is also \(0.4\). If biomass yields twice as much heat per mg C, the same carbon budget gives an energy fraction of \(0.8\) \parencite{roels1980}.
 
 How much work could the cell do with its food? At constant temperature and pressure the fall in Gibbs free energy of a reaction sets an upper bound on the useful work it can supply \parencite{heijnen1992}. Consider two possible fates of glucose. Complete aerobic oxidation leaves carbon dioxide and water. Fermentation to lactate leaves much of the chemical energy in the lactate. A neighbour able to oxidise it can make a living on what the first cell has discarded. We shall come back to this neighbour.
 
@@ -126,11 +126,11 @@ If the two sensitivities are equal, warming that doubles \(q_{\max}\) also doubl
 
 At fixed \(R\) and \(K\), the same ratio also governs efficiency, since \(\varepsilon=Y(1-m/q)\). So, if I told you that a bacterium respired more when warmed, what else would you want to know? \textcite{smith2021cue} measured growth and respiration across temperatures in 29 bacterial strains. Over the range in which growth increased with temperature, carbon use efficiency increased significantly in seven strains, declined in one and showed no detectable trend in the rest. Their respiration measurements include the costs of growth as well as maintenance, so they leave the temperature response of \(R^*\) open.
 
-\noindent\emph{Compendium: see Notebook 1 (one consumer) to follow the carbon in the three pools and compare the effects of changing uptake and maintenance separately.}
+\noindent\emph{Compendium: use Notebook 1 to vary maintenance costs, energy supply per unit carbon and water replacement.}
 
 \section*{Which consumer gets the carbon?}
 
-When sugar is abundant, species 1 grows faster than species 2. As the sugar is depleted, species 2 starts gaining on species 1. Could the two species themselves have brought about this reversal simply by feeding?
+When sugar is abundant, species 1 grows faster than species 2. Could the bacteria reverse this ranking simply by feeding?
 
 To ask which species can persist we need to put back the runoff and outflow shown in Figure~\ref{fig:lake-budget}. We left both out of our litre of water.
 
@@ -159,7 +159,7 @@ Let species 1 settle down on its own. Since its biomass is positive and constant
 \end{equation}
 The inflow must supply sugar at a concentration above this threshold. The yield, which dropped out of equation~\ref{eq:break-even}, now matters.
 
-Try doubling both \(q_{\max}\) and \(m\) again, keeping \(K\), \(Y\) and \(D\) fixed. Divide the numerator and denominator by two. The effect on \(R^*\) is exactly that of halving the water replacement rate. In a closed litre the threshold stays put. In flowing water it falls. The cells can replace their losses at a lower sugar concentration because warming has sped up their metabolism while the lake drains at the same rate as before.
+Double \(q_{\max}\) and \(m\) again. Divide numerator and denominator by two. The effect on \(R^*\) is exactly that of halving \(D\). In a closed litre the threshold stays put. In flowing water it falls. What if the water too is replaced twice as fast? Every term in the sugar and biomass equations now doubles. We would see exactly the same sequence of concentrations and abundances in half the time. Which rates would you expect to change together during a heatwave?
 
 \subsection*{A prediction from two growth curves}
 
@@ -169,11 +169,11 @@ Consider the following hypothetical growth curves, with \(R\) in mg C per litre 
   g_2(R)=\frac{R}{1+R}-0.1 .
   \label{eq:two-curves}
 \end{equation}
-We have substituted the uptake function into the expression for \(g_i\) in equation~\ref{eq:consumer-loss}. For species 1, for example, \(Y_1q_{\max,1}=2\), \(K_1=3\) and \(Y_1m_1=0.1\). At \(R=1\) both species grow at \(0.4\) per day. Above this concentration species 1 grows faster. Below it species 2 does, for as long as both can meet maintenance. So the change in relative abundance we started with could occur simply because the bacteria have drawn \(R\) below 1.
+For species 1 we have \(Y_1q_{\max,1}=2\), \(K_1=3\) and \(Y_1m_1=0.1\). At \(R=1\) both species grow at \(0.4\) per day. Above this concentration species 1 grows faster. Below it species 2 does, for as long as both can meet maintenance.
 
 Now let \(D=0.3\) per day and suppose the inflow concentration is 4 mg C per litre. Solving \(g_1(R)=0.3\) gives \(R_1^*=0.75\). Could species 2 increase when rare in this lake? While it is rare it takes up too little sugar to change \(R\), so it grows at the rate set by the concentration species 1 leaves behind, about \(0.329\) per day. After allowing for outflow it gains about \(2.9\%\) of its biomass per day. Try the argument the other way round. Species 2 on its own leaves \(R_2^*=2/3\), at which species 1 grows at only \(0.264\) per day.
 
-Thus the species which grows more slowly when sugar is plentiful can exclude its competitor. With a single limiting resource, increasing growth functions and constant losses, the consumer with the lower break-even concentration can invade the other at equilibrium and cannot be invaded in return \parencite{hsu1977,tilman1977}. A positive equilibrium for both requires that the same \(R\) satisfy both growth requirements, which here happens only at \(D=0.4\) per day. At that precise value neither species has an advantage when rare. What happens to the ranking if water replacement increases to \(0.6\) per day? Check first that the inflow can sustain either species on its own, then compare your answer with Figure~\ref{fig:thresholds}.
+With one limiting resource, increasing growth functions and constant losses, the species with the lower break-even concentration can invade the other at equilibrium and resist invasion in return \parencite{hsu1977}. A positive equilibrium for both requires the same \(R\) to meet both growth requirements. Here that happens only at \(D=0.4\) per day. Many mixtures are then possible. Exchange some of one species for the other while keeping total uptake fixed. What would restore the original mixture? Now try \(D=0.6\) per day. Check that either species can persist alone, then predict the winner before looking at Figure~\ref{fig:thresholds}.
 
 \begin{figure}[htbp]
 \centering
@@ -192,15 +192,15 @@ All four isolates examined in detail by \textcite{goldford2018} could do so. The
 
 First follow the carbon, ignoring outflow for the moment. Suppose that of every ten units of sugar carbon species 1 takes up, four go into biomass, four into carbon dioxide and two into an organic by-product. Carbon taken up now has a third fate. A second consumer takes up both units of by-product, retaining one and respiring the other. The community has then produced five units of biomass carbon and five of carbon dioxide, from uptake fluxes that add up to twelve. What fraction of the sugar carbon has it retained in biomass?
 
-Does this transfer suffice for coexistence? The communities above were transferred periodically into fresh medium, whereas water flows through our lake continuously. So put the outflow back in and consider a specialist which can use only the by-product. If the producer on its own releases \(F\) units of by-product carbon per litre per day at equilibrium, the by-product accumulates until outflow removes it as fast as it is made, so that \(F=DP\) and \(P=F/D\). The specialist can increase when rare if its growth at that concentration exceeds \(D\). As it increases it draws down the by-product and leaves the sugar alone. Provided the by-product has no effect on the producer, the two populations now replace their losses on different resources.
+Does this transfer suffice for coexistence? Goldford's communities were transferred periodically into fresh medium. Water flows through our lake continuously. Suppose the producer alone releases \(F\) units of by-product carbon per litre per day. At equilibrium, outflow removes it just as fast, so its concentration is \(P=F/D\). A specialist feeding only on this by-product can invade if \(P\) exceeds its break-even concentration \(P_0\), or \(F>DP_0\). As the specialist increases it draws down \(P\), leaving the sugar alone. Assume the by-product has no effect on its producer.
 
-Now give the original sugar competitor, species 2, the ability to use the by-product as well. Suppose the sugar growth curves already allow for the cost of release by species 1, and the extra resource adds to the growth rate of species 2. At \(D=0.3\) per day, species 1 still cannot invade species 2. At \(D=0.6\), species 1 can invade, but on its own it leaves only \(1.62\) mg C per litre of sugar. On this, species 2 grows at about \(0.52\) per day. To invade in turn it needs an extra contribution exceeding \(0.6-0.52\simeq0.08\) per day from the by-product. Detecting cross-feeding tells us which way carbon travels. Its magnitude determines whether it can make up this shortfall.
+Now let the sugar competitor, species 2, use the by-product as well. Suppose the growth curves already allow for the cost of release by species 1, and the by-product adds to the growth rate of species 2. At \(D=0.3\) per day, species 1 still cannot invade species 2. At \(D=0.6\) it can, but on its own leaves only \(1.62\) mg C per litre of sugar. On this, species 2 grows at about \(0.52\) per day. To invade in turn it needs more than the shortfall of roughly \(0.08\) per day from the by-product. Detecting cross-feeding alone tells us little about persistence.
 
 \noindent\emph{Compendium: see Notebook 2 (two consumers) to compare the growth curves, vary water replacement and trace the fate of the by-product.}
 
 \section*{Can we tell who is there from the carbon budget?}
 
-Earlier we excluded grazers to explain how bacteria could take up sugar without increasing in biomass. Let us put one back. Take the case in which one bacterium uses sugar and releases a by-product, a second specialises on that by-product and a small protist feeds only on the specialist. Could we detect the protist simply by measuring how much carbon dioxide the community produces? Notice that it can affect a dissolved compound it never takes up. Before doing any sums, would you expect the concentration of the by-product to go up or down?
+Return to the specialist. A small protist feeds only on this bacterium. Could we detect the grazer simply by measuring how much carbon dioxide the community produces? First predict what will happen to the concentration of the by-product, a compound the grazer never takes up.
 
 \subsection*{Following an indirect effect}
 
@@ -215,19 +215,27 @@ We now use subscripts 2 and 3 for the specialist and the grazer. Call their biom
 \end{equation}
 Assume that the grazer neither eats the first bacterium nor releases the by-product, so that its arrival leaves the supply \(F\) unchanged.
 
-Without the grazer, a persistent specialist at equilibrium grows at rate \(D\). With the grazer present it has to grow at rate \(D+G/B_2\) to replace its losses. If growth increases with \(P\), the specialist must therefore leave \emph{more} of the by-product in the water at the new equilibrium. Now look at equation~\ref{eq:by-product}. More carbon leaves in the outflow as by-product, so less is taken up by the specialist. Each unit of specialist biomass is growing faster, yet the population as a whole is taking up less carbon. How is this possible? Since uptake per unit biomass also increases with \(P\), there must be less specialist biomass in the lake.
+With the grazer present the specialist must grow at \(D+G/B_2\) to replace its losses. If growth increases with \(P\), it must leave \emph{more} by-product in the water. More then leaves in the outflow, so the specialist population takes up less. Yet each unit of its biomass takes up more! What must have happened to specialist biomass?
 
-The argument assumes that all three species persist. A grazer arriving in the lake must first find enough specialist biomass to replace its own losses, however much sugar the lake receives.
+\subsection*{How much food does the grazer need?}
+
+An equilibrium is \emph{feasible} for a set of species if each has positive biomass. Without grazing, the specialist holds \(P\) at \(P_0\). Subtract the by-product washed out from the amount released. Dividing what remains by uptake per unit biomass gives
+\[
+ B_2^*=\frac{F-DP_0}{q_2(P_0)}.
+\]
+Suppose the grazer eats \(aB_2\) units of specialist carbon per unit grazer carbon per day and retains a fraction \(Y_3\). It can invade if \(Y_3aB_2^*>D\). Here this also gives the threshold above which all three can have positive equilibrium biomass. If the producer retains more of its intake and releases less, which consumer might we lose first?
 
 \subsection*{What would we measure at the outlet?}
 
-Let us work backwards from two hypothetical lakes at steady state, with the same water replacement rate. We use a new set of consumers and fluxes here. All fluxes are in mg C per litre per day. In each lake 12 units of sugar carbon enter and 2 leave unused. The first bacterium turns 4 of the remaining 10 into biomass, respires 4 and releases 2 as by-product.
+Take two hypothetical lakes with \(D=0.3\) per day. We use a new set of parameters here. All fluxes are in mg C per litre per day. In each lake 12 units of sugar carbon enter and 2 leave unused. The producer turns 4 of the remaining 10 into biomass, respires 4 and releases 2 as by-product.
 
-Without grazing, 0.4 units of by-product leave each day. The specialist takes up \(2-0.4=1.6\) and retains half, so 0.8 units leave as specialist biomass. With grazing, by-product export doubles to 0.8. Since \(D\) is the same in both lakes, \(P\) must also have doubled. Yet the specialist population takes up only \(2-0.8=1.2\) units.
+Without grazing, 0.4 units of by-product leave each day. The specialist takes up \(2-0.4=1.6\) and retains half, so 0.8 units leave as specialist biomass. Dividing this export by \(D\) gives \(B_2^*=8/3\) mg C per litre. Take \(a=1.35\) litres per mg C per day and \(Y_3=0.2\). The grazer can grow at \(0.2\times1.35\times8/3=0.72\) per day when rare. Subtract \(D\). Can the grazer invade?
 
-Express the rates per unit biomass in multiples of \(D\). Suppose uptake per unit biomass rises from \(2D\) to \(3.6D\) as the by-product concentration doubles. Try equation~\ref{eq:uptake} with \(q_{\max,2}=18D\) and \(K_2\) eight times the ungrazed by-product concentration. With \(m_2=0.4D\) and \(Y_2=0.625\), the specialist's growth rate rises from \(0.625(2-0.4)D=D\) to \(0.625(3.6-0.4)D=2D\). Its realised efficiency rises from \(1/2\) to \(2/3.6=5/9\). Maintenance now takes a smaller share of each cell's intake.
+With grazing, by-product export doubles to 0.8. Since \(D\) is the same in both lakes, \(P\) must also have doubled. Yet the specialist population takes up only \(2-0.8=1.2\) units.
 
-The specialist therefore produces \(1.2\times5/9=2/3\) units of biomass. At a growth rate of \(2D\), half of this production replaces outflow and the other half replaces grazing losses (equation~\ref{eq:grazed-specialist}). The grazer retains a fifth of what it eats. Before looking at Figure~\ref{fig:community-fluxes}, work out how much carbon each population respires.
+In our example the specialist's uptake per unit biomass rises from \(2D\) to \(3.6D\). With \(m_2=0.4D\) and \(Y_2=0.625\), its growth rate rises from \(D\) to \(2D\). Maintenance takes a smaller share of its intake, so its realised efficiency rises from \(1/2\) to \(2/3.6=5/9\).
+
+The specialist therefore produces \(1.2\times5/9=2/3\) units of biomass. At a growth rate of \(2D\), half of this production replaces outflow and the other half replaces grazing losses (equation~\ref{eq:grazed-specialist}). Before looking at Figure~\ref{fig:community-fluxes}, work out how much carbon each population respires.
 
 \begin{figure}[htbp]
 \centering
@@ -245,11 +253,30 @@ We can check our sums by adding up every organic pool. Let \(C_{\mathrm{org}}\) 
 \end{equation}
 Grazing has disappeared, because the carbon lost by the specialist reappears as grazer production and respiration. At steady state each lake exports \(12-4.8=7.2\) units of organic carbon per day, but the second holds less of it in living biomass. Dividing each export by \(D\) gives the stock.
 
-Which of these results follows from conservation of carbon and which depends on our choice of numbers? Suppose the grazer retains a tenth of what it eats. At the instant the yield changes, the grazer population is still the same size. Which changes first, respiration or biomass export? Use the community budget to work out whether the stock of organic carbon initially increases or decreases.
 
-Doing these sums for a real lake brings a further complication. To estimate bacterial carbon we might count the cells in a sample and multiply by the average carbon per cell. Would that average still hold once a grazer arrives? In a freshwater reservoir experiment, \textcite{simek2001} found that bacterial cell numbers declined under enhanced flagellate grazing, and that by the end most of the bacterial biomass was in grazing-resistant aggregates and filaments. Losses to viruses changed as well. Our model lets the grazer change the abundance of its prey but not their properties. With only the cell counts before and after, what would we have to assume to infer that biomass had fallen in the same proportion?
 
-\noindent\emph{Compendium: see Notebook 3 (community) to compare the two carbon budgets and follow the change in the by-product pool as grazing increases.}
+In a reservoir experiment bacterial numbers declined under enhanced flagellate grazing. By the end, most bacterial biomass was in grazing-resistant aggregates and filaments \parencite{simek2001}. Our grazer changes the abundance of its prey but leaves their properties alone. Would you use the same estimate of carbon per cell before and after grazing in the reservoir?
+
+\subsection*{Does more food speed up recovery?}
+
+Double the sugar concentration in the inflow, keeping the rate of water replacement fixed. We are supplying twice as much carbon and, since we use the same sugar, twice as much chemical energy. Once the populations have settled down, remove one grazer in a hundred. Would you expect the grazers to recover faster than in the original lake?
+
+Disturb each lake at its own equilibrium. If the numbers oscillate, follow the shrinking amplitude of the oscillations. We measure recovery by the time it takes the slowest component of the disturbance to shrink to about \(37\%\) of its initial size.
+
+First try a lake barely able to support the grazer. A rare grazer can only just replace its losses. Removing one in a hundred makes so little difference to the specialist population that the survivors gain very little extra food. Here a small increase in sugar supply speeds up recovery considerably (Figure~\ref{fig:enrichment}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{enrichment.pdf}
+\caption{Feeding the lake more sugar. Dotted lines mark the inputs above which the producer, specialist and grazer successively become feasible. Multiply the solid curve in A by ten for producer biomass. The two fluxes in B sum to the input. C shows the slowest rate of return to the three-consumer equilibrium after a small disturbance. The times marked are reciprocals of the rates.}
+\label{fig:enrichment}
+\end{figure}
+
+Now compare inputs of 12 and 24 mg C per litre per day. The enriched lake supports more grazers and respires more carbon. Yet the characteristic recovery time increases from 5 to about 9 days! Both equilibria are locally stable. Small disturbances die away, but at high supply the populations oscillate for longer.
+
+Why? When grazers decline, the specialist increases and draws down the by-product. This slows its own growth. But look again at the uptake curve. If the specialist is already feeding close to its maximum, a fall in by-product concentration makes little difference to its growth. The feedback damping the oscillations has weakened. We assumed that grazing leaves the by-product supply unchanged and that a grazer eats in proportion to specialist biomass. In other models enrichment can even destabilise the equilibrium \parencite{rosenzweig1971}.
+
+\noindent\emph{Compendium: use Notebook 3 to reconstruct both budgets, perturb the grazer population and compare recovery rates.}
 
 \section*{Common pitfalls}
 
@@ -266,7 +293,7 @@ Doing these sums for a real lake brings a further complication. To estimate bact
 
 \section*{Back to the lake}
 
-By evening our carbon atom may again be dissolved carbon dioxide. The alga needs fresh light to fix it again, even as a bacterium nearby draws on the chemical energy in yesterday's by-products. To predict how much of tomorrow's production will reach a grazer, we need to follow both the carbon and the energy available to each consumer along the way.
+By evening our carbon atom may again be dissolved carbon dioxide. The alga needs fresh light to fix it again. Following the carbon tells us how much of its production reaches the grazer. To predict recovery we also need to know how each transfer changes as the populations rise and fall.
 
 \par\medskip
 \noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
@@ -280,7 +307,7 @@ By evening our carbon atom may again be dissolved carbon dioxide. The alga needs
 \item Cell size and temperature can shift the break-even concentration through the balance between uptake and maintenance. Growth measured when food is plentiful does not reveal it.
 \item The consumer that grows fastest when food is plentiful may leave more food behind at equilibrium than a slower-growing competitor.
 \item A by-product links the carbon budget of one consumer to the resource supply of another. Two species can compete for one resource and feed one another at the same time.
-\item Two communities with the same respiration rate can export different amounts of living biomass. To find out where the carbon went, account for changes in stocks as well as fluxes across the boundary.
+\item Two communities can respire the same amount and export different amounts of biomass. To predict recovery, ask how the fluxes respond to changes in the stocks.
 \end{itemize}
 \end{minipage}}
 \par\medskip
