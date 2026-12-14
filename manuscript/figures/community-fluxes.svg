@@ -8,7 +8,7 @@
 <path d="M12 76H488 M250 87V427" stroke="#999"/>
 <text class="heading" x="125" y="103">Without grazer</text>
 <rect class="pool" x="21" y="120" width="208" height="28" rx="4"/>
-<text class="heading" x="125" y="139">By-product  2.0</text>
+<text class="heading" x="125" y="139">By-product release  2.0</text>
 <text class="" x="171" y="171">0.4 exported</text>
 <path class="flow" d="M64 149V187"/>
 <rect class="pool" x="21" y="190" width="208" height="28" rx="4"/>
@@ -21,18 +21,18 @@
 <text class="" x="125" y="427">Respiration  4.8</text>
 <text class="heading" x="375" y="103">With grazer</text>
 <rect class="pool" x="271" y="120" width="208" height="28" rx="4"/>
-<text class="heading" x="375" y="139">By-product  2.0</text>
+<text class="heading" x="375" y="139">By-product release  2.0</text>
 <text class="" x="421" y="171">0.8 exported</text>
 <path class="flow" d="M314 149V187"/>
 <rect class="pool" x="271" y="190" width="208" height="28" rx="4"/>
 <text class="heading" x="375" y="209">Specialist uptake  1.2</text>
-<text class="" x="405" y="240">0.6 respired</text>
-<text class="" x="405" y="260">0.2 biomass exported</text>
+<text class="" x="399" y="240">0.53 respired</text>
+<text class="" x="399" y="260">0.33 biomass exported</text>
 <path class="flow" d="M289 219V276"/>
 <rect class="pool" x="271" y="279" width="208" height="28" rx="4"/>
-<text class="heading" x="375" y="298">Grazer uptake  0.4</text>
-<text class="" x="405" y="329">0.2 respired</text>
-<text class="" x="405" y="349">0.2 biomass exported</text>
+<text class="heading" x="375" y="298">Grazer uptake  0.33</text>
+<text class="" x="399" y="329">0.27 respired</text>
+<text class="" x="399" y="349">0.07 biomass exported</text>
 <path d="M264 365h222" stroke="#444"/>
 <text class="heading" x="375" y="387">Biomass export  4.4</text>
 <text class="" x="375" y="407">Dissolved export  2.8</text>

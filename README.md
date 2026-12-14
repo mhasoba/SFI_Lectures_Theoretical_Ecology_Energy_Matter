@@ -4,11 +4,25 @@ Samraat Pawar and Jie Deng · SFI Lectures on Theoretical Ecology
 
 If a carbon atom can cycle from lake water into an alga, through a bacterium and back to the water, why does the lake need a continuing energy supply?
 
+## Second draft for review · 14 December 2026
+
+[Read the chapter (PDF)](preview/MatterAndEnergy.pdf) or [open the LaTeX source](manuscript/chapter.tex). The PDF includes all three figures and the references. You can read it without installing TeX or the publisher’s fonts.
+
+Our immediate aim is to send the draft to the editors for review in December. The revised chapter and working computational compendium are due in March 2027. The [compendium plan](compendium/README.md) gives the calculations behind Figure 3. The three notebooks are still to be written.
+
+### Questions for Jie
+
+1. Can a student tell which assumptions about cell size and maintenance we could test with the respiration data? Where would you bring in the link to competition among species?
+2. In Figure 2, can the reader explain why changing the rate of water replacement reverses the competitive ranking? When we introduce cross-feeding, is it clear which resource each consumer can use?
+3. Would a reader see why the two communities in Figure 3 respire the same amount of carbon even though the grazer changes what leaves the lake? Is it clear how much depends on our choice of yields?
+
+Please flag any passage where a student would need an extra step or where we could cut a paragraph. [Open an issue](https://github.com/mhasoba/SFI_Lectures_Theoretical_Ecology_Energy_Matter/issues/new) with the PDF page and a few words from the passage, or annotate the PDF. For direct edits, work on a branch from `main` and open a pull request.
+
 ## Writing the chapter
 
 Edit [the manuscript](manuscript/chapter.tex) and [bibliography](manuscript/references.bib). The [LaTeX master](manuscript/main.tex) loads the publisher’s style, the figures and the chapter. The root directive in the manuscript points LaTeX editors to this master.
 
-The draft follows carbon through a lake, develops a single consumer’s maintenance budget and then asks when two consumers can coexist. A third consumer, a grazer, changes the balance between dissolved carbon and living biomass in the outflow. See the [teaching outline](planning/teaching-outline.tex), [scientific outline](planning/scientific-outline.tex) and [compendium plan](compendium/README.md).
+The [empirical examples](planning/empirical-evidence.md) summarise the evidence behind the chapter. The [teaching outline](planning/teaching-outline.tex) and [scientific outline](planning/scientific-outline.tex) record the original plan. Follow the manuscript for the current structure.
 
 ## Building the PDF
 
@@ -19,9 +33,8 @@ A machine-specific `local/tex.mk` can supply paths for a local TeX installation.
 Run these commands from the repository root.
 
 - `make` builds `build/MatterAndEnergy.pdf`. Use this command from the VS Code terminal for the publisher font configuration.
-- `make figures` exports the editable SVG files in [manuscript/figures/](manuscript/figures/) with Inkscape. Run it after editing an illustration, check the PDF in greyscale and commit both versions.
+- `make preview` builds the chapter and refreshes the tracked PDF in `preview/`. Commit that PDF with the source when sharing a new draft.
+- `make figures` exports the editable SVG files in [manuscript/figures/](manuscript/figures/) with Inkscape. If you change the two growth functions, first run `python3 scripts/plot_growth.py` (NumPy and Matplotlib) to regenerate Figure 2’s SVG. After editing an illustration, run `make figures`, check the PDF in greyscale and commit both versions.
 - `make clean` removes the generated build directory. Run `make` again for a fresh preview.
 
 Keep correspondence and editorial examples in `local/editorial/` and downloaded papers in `local/literature/`. Git ignores these directories, publisher fonts and build products. Cite papers through the bibliography.
-
-Use the write-like-me pedagogical mode for chapter prose, figures and exercises, and technical mode for computational instructions.
