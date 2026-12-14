@@ -2,9 +2,7 @@
 
 Samraat Pawar and Jie Deng · SFI Lectures on Theoretical Ecology
 
-If a carbon atom can cycle from lake water into an alga, through a bacterium and back to the water, why does the lake need a continuing energy supply?
-
-## Fourth draft for review · 14 December 2026
+## Draft for review · 14 December 2026
 
 [Read the chapter (PDF)](preview/MatterAndEnergy.pdf) or [open the LaTeX source](manuscript/chapter.tex). The PDF includes all five figures and the references. You can read it without installing TeX or the publisher’s fonts.
 
